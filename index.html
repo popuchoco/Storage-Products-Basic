@@ -442,7 +442,7 @@
             <div class="control-group"><span class="control-title">授權 Token 狀態</span><button class="token-switch" id="token-switch" type="button" aria-pressed="true"><span>短效 Bearer token</span><span id="token-status">VALID</span></button><p class="control-hint">Token 是存取憑證，不是 Range 機制本身。也可能使用 Cookie 等其他驗證方式。</p></div>
           </div>
           <div class="download-output">
-            <div class="output-header"><h3>同一個 2.4 GiB 檔案</h3><span class="status-pill" id="response-status">預期回應 · 206</span></div>
+            <div class="output-header"><h3>同一個 2,400 MiB 檔案</h3><span class="status-pill" id="response-status">預期回應 · 206</span></div>
             <div class="chunk-map" id="chunk-map" style="--chunks:4" aria-label="檔案區段接收狀態"></div><div class="file-track" aria-hidden="true"><div class="file-progress" id="file-progress"></div></div>
             <div class="header-trace"><div class="trace-label">HTTP EXCHANGE / 示意</div><pre id="header-trace-code"></pre></div>
             <p class="output-note" id="output-note"></p>
@@ -558,7 +558,7 @@
     };
 
     function deviceSvg(item) {
-      return `<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.title} ${item.english} 的透視構造示意"><title>${item.title}：透視剖面與主要元件</title>${deviceDrawings[item.id]}</svg>`;
+      return `<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHTML(item.title)} ${escapeHTML(item.english)} 的透視構造示意"><title>${escapeHTML(item.title)}：透視剖面與主要元件</title>${deviceDrawings[item.id]}</svg>`;
     }
 
     const protocols = [
@@ -570,10 +570,32 @@
       {id:'iscsi',label:'iSCSI',name:'iSCSI',category:'區塊儲存協定 · SCSI 命令透過 TCP/IP 傳送',layer:'區塊 / SCSI over TCP',how:'用戶端 initiator 與儲存端 target 建立 iSCSI session，SCSI 命令與資料被封裝為 iSCSI PDU，在 TCP 連線上傳送。遠端 LUN 對主機看起來像區塊裝置，主機自己管理其上的檔案系統。',sequence:['initiator 連上 target 並登入 session。','送出 SCSI 命令讀寫目標 LUN 的區塊。','主機端檔案系統把區塊組織成檔案與目錄。'],use:'資料中心區塊儲存、虛擬化主機與 SAN。',caveat:'同一個可寫 LUN 不應被多台主機任意同時掛載一般檔案系統；需支援叢集的檔案系統或適當鎖定機制。'}
     ];
 
-    const cards = document.getElementById('media-cards');
-    const diagram = document.getElementById('stack-diagram');
-    const tabs = document.querySelector('.protocol-tabs');
-    const panel = document.getElementById('protocol-panel');
+    // Named teaching constants keep the byte math and demo assumptions easy to audit.
+    const BYTES_PER_MIB = 1024 ** 2;
+    const FILE_SIZE_MIB = 2400;
+    const RESUME_CHUNK_COUNT = 4;
+    const LAYER_STAGGER_MS = 55;
+    const SHARED_BOTTLENECK_MBPS = 800;
+    const PARALLEL_PROGRESS_PERCENT = 55;
+
+    function byId(id) {
+      const element = document.getElementById(id);
+      if (!element) throw new Error(`Required page element #${id} was not found.`);
+      return element;
+    }
+    function queryRequired(selector, root = document) {
+      const element = root.querySelector(selector);
+      if (!element) throw new Error(`Required page element "${selector}" was not found.`);
+      return element;
+    }
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+    }
+
+    const cards = byId('media-cards');
+    const diagram = byId('stack-diagram');
+    const tabs = queryRequired('.protocol-tabs');
+    const panel = byId('protocol-panel');
     let selectedMedia = 'tape';
     let selectedProtocol = 'smb';
     let visualMode = 'cutaway';
@@ -581,36 +603,38 @@
     let tokenValid = true;
 
     function renderDeviceView() {
-      const illustration = document.getElementById('device-illustration');
-      const stack = document.getElementById('stack-diagram');
-      document.getElementById('visual-pane').dataset.view = visualMode;
+      const illustration = byId('device-illustration');
+      const stack = byId('stack-diagram');
+      byId('visual-pane').dataset.view = visualMode;
       illustration.hidden = visualMode !== 'cutaway';
       stack.hidden = visualMode !== 'layers';
       document.querySelectorAll('[data-view-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.viewMode === visualMode)));
     }
 
     function renderCards() {
-      cards.innerHTML = media.map(item => `<button class="media-card" type="button" data-media="${item.id}" aria-pressed="${item.id === selectedMedia}" aria-label="查看${item.title} ${item.english}的構造">
-        <div class="media-top"><span class="media-era">${item.era}</span><span class="media-symbol" aria-hidden="true">${item.mark.split(' / ')[0]}</span></div>
-        <div><h3>${item.title}<span>${item.english}</span></h3><p class="media-summary">${item.summary}</p></div><span class="card-arrow" aria-hidden="true">↗</span></button>`).join('');
+      // HTML is assembled from the local catalogue; escape every data-derived value
+      // before insertion so later catalogue edits do not silently widen the trust boundary.
+      cards.innerHTML = media.map(item => `<button class="media-card" type="button" data-media="${escapeHTML(item.id)}" aria-pressed="${item.id === selectedMedia}" aria-label="查看${escapeHTML(item.title)} ${escapeHTML(item.english)}的構造">
+        <div class="media-top"><span class="media-era">${escapeHTML(item.era)}</span><span class="media-symbol" aria-hidden="true">${escapeHTML(item.mark.split(' / ')[0])}</span></div>
+        <div><h3>${escapeHTML(item.title)}<span>${escapeHTML(item.english)}</span></h3><p class="media-summary">${escapeHTML(item.summary)}</p></div><span class="card-arrow" aria-hidden="true">↗</span></button>`).join('');
       cards.querySelectorAll('[data-media]').forEach(button => button.addEventListener('click', () => selectMedia(button.dataset.media)));
     }
     function selectMedia(id) {
       selectedMedia = id;
       const item = media.find(entry => entry.id === id);
       cards.querySelectorAll('[data-media]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.media === id)));
-      document.getElementById('device-illustration').innerHTML = deviceSvg(item);
-      document.getElementById('media-detail-title').textContent = item.title;
-      document.getElementById('media-detail-english').textContent = item.english;
-      document.getElementById('media-detail-copy').textContent = item.copy;
-      document.getElementById('stack-caption').textContent = `${item.caption} 透視圖為結構示意，非按比例。`;
-      document.getElementById('media-facts').innerHTML = `<div><div class="fact-label">寫入方式</div><div class="fact-value">${item.write}</div></div><div><div class="fact-label">存取方式</div><div class="fact-value">${item.access}</div></div>`;
-      document.getElementById('media-note').innerHTML = `<strong>理解重點：</strong> ${item.note}`;
-      diagram.innerHTML = item.layers.map((layer, index) => `<div class="stack-layer" style="animation-delay:${index * 55}ms"><span>${layer[0]}</span><small>${layer[1]}</small></div>`).join('');
+      byId('device-illustration').innerHTML = deviceSvg(item);
+      byId('media-detail-title').textContent = item.title;
+      byId('media-detail-english').textContent = item.english;
+      byId('media-detail-copy').textContent = item.copy;
+      byId('stack-caption').textContent = `${item.caption} 透視圖為結構示意，非按比例。`;
+      byId('media-facts').innerHTML = `<div><div class="fact-label">寫入方式</div><div class="fact-value">${escapeHTML(item.write)}</div></div><div><div class="fact-label">存取方式</div><div class="fact-value">${escapeHTML(item.access)}</div></div>`;
+      byId('media-note').innerHTML = `<strong>理解重點：</strong> ${escapeHTML(item.note)}`;
+      diagram.innerHTML = item.layers.map((layer, index) => `<div class="stack-layer" style="animation-delay:${index * LAYER_STAGGER_MS}ms"><span>${escapeHTML(layer[0])}</span><small>${escapeHTML(layer[1])}</small></div>`).join('');
       renderDeviceView();
     }
     function renderProtocolTabs() {
-      tabs.innerHTML = protocols.map(p => `<button type="button" class="tab" role="tab" id="tab-${p.id}" aria-controls="protocol-panel" aria-selected="${p.id === selectedProtocol}" tabindex="${p.id === selectedProtocol ? '0' : '-1'}" data-protocol="${p.id}">${p.label}</button>`).join('');
+      tabs.innerHTML = protocols.map(p => `<button type="button" class="tab" role="tab" id="tab-${escapeHTML(p.id)}" aria-controls="protocol-panel" aria-selected="${p.id === selectedProtocol}" tabindex="${p.id === selectedProtocol ? '0' : '-1'}" data-protocol="${escapeHTML(p.id)}">${escapeHTML(p.label)}</button>`).join('');
       tabs.querySelectorAll('[data-protocol]').forEach((button, index, all) => {
         button.addEventListener('click', () => selectProtocol(button.dataset.protocol));
         button.addEventListener('keydown', event => {
@@ -627,47 +651,52 @@
       const p = protocols.find(item => item.id === id);
       tabs.querySelectorAll('[data-protocol]').forEach(button => { const active = button.dataset.protocol === id; button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; });
       panel.setAttribute('aria-labelledby', `tab-${id}`);
-      panel.innerHTML = `<div class="protocol-side"><div class="eyebrow">${p.layer}</div><h3>${p.name}</h3><div class="category">${p.category}</div><span class="layer-label">${p.layer}</span></div><div class="protocol-content"><h4>資料如何流動</h4><p>${p.how}</p><ul>${p.sequence.map(step => `<li>${step}</li>`).join('')}</ul><div class="protocol-pair">${(p.pair || [['常見用途',p.use],['部署提醒',p.caveat]]).map(pair => `<div><strong>${pair[0]}</strong>${pair[1]}</div>`).join('')}</div></div>`;
+      panel.innerHTML = `<div class="protocol-side"><div class="eyebrow">${escapeHTML(p.layer)}</div><h3>${escapeHTML(p.name)}</h3><div class="category">${escapeHTML(p.category)}</div><span class="layer-label">${escapeHTML(p.layer)}</span></div><div class="protocol-content"><h4>資料如何流動</h4><p>${escapeHTML(p.how)}</p><ul>${p.sequence.map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ul><div class="protocol-pair">${(p.pair || [['常見用途',p.use],['部署提醒',p.caveat]]).map(pair => `<div><strong>${escapeHTML(pair[0])}</strong>${escapeHTML(pair[1])}</div>`).join('')}</div></div>`;
     }
     function makeChunk(start, end, index, done, active) {
       const state = done ? 'done' : active ? 'active' : 'pending';
       return `<div class="chunk ${state}"><strong>${String(index + 1).padStart(2,'0')} / ${state === 'done' ? '已完成' : state === 'active' ? '下載中' : '待接收'}</strong><span>${start}–${end} MiB</span></div>`;
     }
     function renderDownload() {
-      const map = document.getElementById('chunk-map');
-      const status = document.getElementById('response-status');
-      const note = document.getElementById('output-note');
-      const progress = document.getElementById('file-progress');
-      const trace = document.getElementById('header-trace-code');
-      const total = 2400;
+      const map = byId('chunk-map');
+      const status = byId('response-status');
+      const note = byId('output-note');
+      const progress = byId('file-progress');
+      const trace = byId('header-trace-code');
+      const total = FILE_SIZE_MIB;
       if (!tokenValid) {
         status.textContent = '授權失敗 · 401 / 403'; status.classList.add('is-error');
-        map.style.setProperty('--chunks', mode === 'parallel' ? document.getElementById('parallel-count').value : 4);
-        const count = mode === 'parallel' ? Number(document.getElementById('parallel-count').value) : 4;
+        const count = mode === 'parallel' ? Number(byId('parallel-count').value) : RESUME_CHUNK_COUNT;
+        const resumeOffset = Math.round(total * Number(byId('downloaded').value) / 100);
+        const rejectedRange = mode === 'resume'
+          ? `bytes=${resumeOffset * BYTES_PER_MIB}-`
+          : `bytes=0-${Math.round(total / count) * BYTES_PER_MIB - 1}`;
+        map.style.setProperty('--chunks', count);
         map.innerHTML = Array.from({length:count}, (_,i) => makeChunk(Math.round(total*i/count), Math.round(total*(i+1)/count)-1, i, false, false)).join('');
         progress.style.width = '0%';
-        trace.innerHTML = `<span class="code-key">GET</span> /archive/film.iso HTTP/1.1\nAuthorization: <span class="code-token">Bearer expired…</span>\n${mode === 'resume' ? 'Range: bytes=1006632960-\nIf-Range: "v7-strong-etag"\n' : 'Range: bytes=0-629145599\nIf-Range: "v7-strong-etag"\n'}\n<span class="code-key">HTTP/1.1 401 Unauthorized</span>`;
+        trace.innerHTML = `<span class="code-key">GET</span> /archive/film.iso HTTP/1.1\nAuthorization: <span class="code-token">Bearer expired…</span>\n<span class="code-key">Range:</span> ${rejectedRange}\n<span class="code-key">If-Range:</span> "v7-strong-etag"\n\n<span class="code-key">HTTP/1.1 401 Unauthorized</span>`;
         note.textContent = '授權閘道先拒絕請求；伺服器不會因 Range 正確就略過存取控制。取得有效憑證後再以相同檔案驗證器接續。';
         return;
       }
       status.classList.remove('is-error');
       if (mode === 'resume') {
-        const percent = Number(document.getElementById('downloaded').value);
+        const percent = Number(byId('downloaded').value);
         const offset = Math.round(total * percent / 100);
-        const count = 4;
+        const count = RESUME_CHUNK_COUNT;
         map.style.setProperty('--chunks', count);
-        map.innerHTML = Array.from({length:count}, (_,i) => makeChunk(Math.round(total*i/count), Math.round(total*(i+1)/count)-1, i, i < Math.floor(percent / 25), i === Math.floor(percent / 25))).join('');
+        const completedChunks = Math.floor(percent / (100 / count));
+        map.innerHTML = Array.from({length:count}, (_,i) => makeChunk(Math.round(total*i/count), Math.round(total*(i+1)/count)-1, i, i < completedChunks, i === completedChunks)).join('');
         status.textContent = '預期回應 · 206';
         progress.style.width = `${percent}%`;
-        trace.innerHTML = `<span class="code-key">GET</span> /archive/film.iso HTTP/1.1\nAuthorization: <span class="code-token">Bearer eyJ…valid</span>\n<span class="code-key">Range:</span> bytes=${offset * 1048576}-\n<span class="code-key">If-Range:</span> "v7-strong-etag"\n\n<span class="code-key">HTTP/1.1 206 Partial Content</span>\nContent-Range: bytes ${offset * 1048576}-${total * 1048576 - 1}/${total * 1048576}\nETag: "v7-strong-etag"`;
-        note.textContent = `用戶端已有前 ${percent}% 的部分副本，從 byte ${offset * 1048576} 請求剩餘內容。若 If-Range 的 ETag 不符，伺服器忽略 Range 並回傳完整新版本（200），避免把舊尾段接到新檔案。`;
-        document.getElementById('downloaded-value').textContent = `${percent}% · 約 ${offset} MiB`;
+        trace.innerHTML = `<span class="code-key">GET</span> /archive/film.iso HTTP/1.1\nAuthorization: <span class="code-token">Bearer eyJ…valid</span>\n<span class="code-key">Range:</span> bytes=${offset * BYTES_PER_MIB}-\n<span class="code-key">If-Range:</span> "v7-strong-etag"\n\n<span class="code-key">HTTP/1.1 206 Partial Content</span>\nContent-Range: bytes ${offset * BYTES_PER_MIB}-${total * BYTES_PER_MIB - 1}/${total * BYTES_PER_MIB}\nETag: "v7-strong-etag"`;
+        note.textContent = `用戶端已有前 ${percent}% 的部分副本，從 byte ${offset * BYTES_PER_MIB} 請求剩餘內容。若 If-Range 的 ETag 不符，伺服器忽略 Range 並回傳完整新版本（200），避免把舊尾段接到新檔案。`;
+        byId('downloaded-value').textContent = `${percent}% · 約 ${offset} MiB`;
       } else {
-        const count = Number(document.getElementById('parallel-count').value);
+        const count = Number(byId('parallel-count').value);
         map.style.setProperty('--chunks', count);
         map.innerHTML = Array.from({length:count}, (_,i) => makeChunk(Math.round(total*i/count), Math.round(total*(i+1)/count)-1, i, i < Math.ceil(count/2), i === Math.ceil(count/2))).join('');
-        status.textContent = `${count} 個 Range · 預期 206`; progress.style.width = '55%';
-        const ranges = Array.from({length:count}, (_,i) => { const start = Math.round(total*i/count) * 1048576; const end = Math.round(total*(i+1)/count) * 1048576 - 1; return `// stream ${i+1}: bytes=${start}-${end}`; }).join('\n');
+        status.textContent = `${count} 個 Range · 預期 206`; progress.style.width = `${PARALLEL_PROGRESS_PERCENT}%`;
+        const ranges = Array.from({length:count}, (_,i) => { const start = Math.round(total*i/count) * BYTES_PER_MIB; const end = Math.round(total*(i+1)/count) * BYTES_PER_MIB - 1; return `// stream ${i+1}: bytes=${start}-${end}`; }).join('\n');
         trace.innerHTML = `<span class="code-key">GET</span> /archive/film.iso HTTP/1.1\nAuthorization: <span class="code-token">Bearer eyJ…valid</span>\n<span class="code-key">If-Range:</span> "v7-strong-etag"\n<span class="code-key">Range:</span> 多個獨立請求，以下為區段分配：\n${ranges}\n\n<span class="code-key">HTTP/1.1 206 Partial Content</span>\nContent-Range: 每個回應各自標明區間\nETag: "v7-strong-etag"（需一致）`;
         note.textContent = `用戶端對同一個 representation 發出 ${count} 個區段請求，再依 byte offset 組回完整檔案。各段都應驗證為同一 ETag；多數用戶端會用多條獨立 HTTP 請求，而非單一 Range 標頭。`;
       }
@@ -677,21 +706,21 @@
     document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
       mode = button.dataset.mode;
       document.querySelectorAll('[data-mode]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-      document.getElementById('resume-group').hidden = mode !== 'resume';
-      document.getElementById('parallel-group').hidden = mode !== 'parallel'; renderDownload();
+      byId('resume-group').hidden = mode !== 'resume';
+      byId('parallel-group').hidden = mode !== 'parallel'; renderDownload();
     }));
-    document.getElementById('downloaded').addEventListener('input', renderDownload);
-    document.getElementById('parallel-count').addEventListener('change', renderDownload);
-    document.getElementById('token-switch').addEventListener('click', event => { tokenValid = !tokenValid; event.currentTarget.setAttribute('aria-pressed', String(tokenValid)); document.getElementById('token-status').textContent = tokenValid ? 'VALID' : 'EXPIRED'; renderDownload(); });
-    document.getElementById('streams').addEventListener('change', event => {
-      const n = Number(event.target.value); const each = Math.round(800 / n); document.getElementById('share-value').textContent = `約 ${each} Mb/s / 流`; document.getElementById('meter-fill').style.width = `${100 / n}%`;
+    byId('downloaded').addEventListener('input', renderDownload);
+    byId('parallel-count').addEventListener('change', renderDownload);
+    byId('token-switch').addEventListener('click', event => { tokenValid = !tokenValid; event.currentTarget.setAttribute('aria-pressed', String(tokenValid)); byId('token-status').textContent = tokenValid ? 'VALID' : 'EXPIRED'; renderDownload(); });
+    byId('streams').addEventListener('change', event => {
+      const n = Number(event.target.value); const each = Math.round(SHARED_BOTTLENECK_MBPS / n); byId('share-value').textContent = `約 ${each} Mb/s / 流`; byId('meter-fill').style.width = `${100 / n}%`;
     });
-    document.getElementById('backup-checklist').addEventListener('change', () => {
+    byId('backup-checklist').addEventListener('change', () => {
       const all = [...document.querySelectorAll('#backup-checklist input')]; const checked = all.filter(input => input.checked).length;
-      document.getElementById('check-count').textContent = `${checked} / ${all.length} 已確認`;
-      document.getElementById('check-label').textContent = checked === all.length ? '檢查完成' : '完成度';
+      byId('check-count').textContent = `${checked} / ${all.length} 已確認`;
+      byId('check-label').textContent = checked === all.length ? '檢查完成' : '完成度';
     });
-    const menu = document.querySelector('.menu-toggle'); const nav = document.getElementById('site-nav');
+    const menu = queryRequired('.menu-toggle'); const nav = byId('site-nav');
     menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單'); nav.classList.toggle('is-open', open); });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label','開啟導覽選單'); }));
     renderDownload();
