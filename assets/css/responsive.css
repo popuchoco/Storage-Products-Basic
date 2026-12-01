@@ -1,0 +1,74 @@
+@media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr .82fr; gap: 18px; }
+      .hero-art { min-height: 290px; }
+      .section-heading { grid-template-columns: 1fr; gap: 16px; }
+      .section-heading p { margin: 0; }
+      .flow-grid { grid-template-columns: 1fr; }
+      .backup-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 72px; }
+      .header-inner { width: calc(100% - 32px); min-height: 62px; }
+      .brand { font-size: 13px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 61px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px; background: var(--ink); border-bottom: 1px solid rgba(117,210,221,.2); }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 12px 8px; border-bottom: 1px solid rgba(203,221,226,.12); }
+      .nav-action { margin-top: 8px; text-align: center; border-bottom: 1px solid rgba(117,210,221,.65) !important; }
+      .hero-inner { width: calc(100% - var(--space-8)); display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 56px 0 55px; }
+      .hero { min-height: auto; }
+      .hero-inner { min-height: auto; }
+      .hero-art { min-height: 245px; margin-top: 14px; }
+      .hero-art svg { max-height: 290px; }
+      .hero-note { left: 0; bottom: -4px; }
+      .hero-meta { margin-top: 32px; gap: var(--space-4); }
+      .section { padding: var(--space-16) var(--space-4); }
+      .section-heading { margin-bottom: var(--space-6); }
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .media-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .media-card { min-height: 190px; padding: var(--space-4); }
+      .media-card h3 { font-size: 17px; }
+      .media-card h3 span { display: block; margin: 4px 0 0; }
+      .media-summary { padding-right: 10px; font-size: 12px; }
+      .media-explorer { grid-template-columns: 1fr; }
+      .explorer-visual { min-height: 315px; }
+      .facts { gap: 15px; }
+      .protocol-panel { grid-template-columns: 1fr; }
+      .protocol-side { padding: 23px; }
+      .protocol-side .layer-label { margin-top: 15px; }
+      .protocol-content { padding: 23px; }
+      .flow-card { padding: 20px; }
+      .flow-visual { grid-template-columns: .9fr 1.1fr .9fr; gap: var(--space-2); }
+      .node { min-height: 90px; padding: 8px 3px; }
+      .node strong { font-size: 12px; }
+      .node small { font-size: 11px; }
+      .flow-steps { grid-template-columns: 1fr 1fr; }
+      .download-demo { grid-template-columns: 1fr; }
+      .download-controls { border-right: 0; border-bottom: 1px solid #b9cbd2; }
+      .chunk { padding: 6px; min-height: 68px; font-size: 11px; }
+      .chunk strong { font-size: 11px; }
+      .rule-visual { padding: 22px 16px; }
+      .rule-number strong { font-size: 35px; }
+      .rule-number span { font-size: 11px; }
+      .copy-row { grid-template-columns: 32px 1fr; }
+      .copy-row small { grid-column: 2; text-align: left; }
+      .backup-checklist { padding: var(--space-6) var(--space-5); }
+      .sources { padding: var(--space-10) var(--space-4); }
+      .sources-inner { grid-template-columns: 1fr; gap: 20px; }
+      .source-list { grid-template-columns: 1fr; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .timeline { grid-template-columns: 1fr; }
+      .media-card { min-height: 165px; }
+      .hero-meta { gap: 11px; }
+      .hero-meta strong { font-size: 13px; }
+      .protocol-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .tab { min-height: 48px; padding: 8px; }
+      .protocol-pair { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+

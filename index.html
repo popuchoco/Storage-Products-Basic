@@ -1,3 +1,4 @@
+<!-- avoid-ai-design-ignore: K7 — focus-visible styles are shared from assets/css/base.css. -->
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -6,338 +7,10 @@
   <meta name="theme-color" content="#152936">
   <meta name="description" content="從磁帶到雲端，互動拆解儲存媒介如何寫入、網路協定如何交換資料，以及備份如何留下退路。">
   <title>資料的去處 — 儲存媒介互動圖譜</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f3f6f7;
-      --paper-deep: #e7eef1;
-      --white: #fbfcfc;
-      --ink: #152936;
-      --ink-soft: #244352;
-      --muted: #5b707b;
-      --line: #c8d5db;
-      --blue: #1b6483;
-      --blue-deep: #123f57;
-      --cyan: #75d2dd;
-      --signal: #ea7651;
-      --gold: #e6b94b;
-      --good: #397a66;
-      --radius: 4px;
-      --sans: "Aptos", "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-      --max: 1200px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
-    a { color: inherit; }
-    button, select { font: inherit; }
-    button { color: inherit; }
-    :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
-    .skip-link { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; background: var(--white); color: var(--ink); }
-    .skip-link:focus { top: 12px; }
-    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(21,41,54,.97); color: #f5fafb; border-bottom: 1px solid rgba(117,210,221,.2); backdrop-filter: blur(12px); }
-    .header-inner { width: min(var(--max), calc(100% - 48px)); min-height: 68px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
-    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--cyan); color: var(--cyan); font: 700 11px var(--mono); transform: rotate(-45deg); }
-    .brand-mark span { transform: rotate(45deg); }
-    .nav-links { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 28px); }
-    .nav-links a { color: #cbdde2; font-size: 13px; text-decoration: none; transition: color .18s ease; }
-    .nav-links a:hover { color: var(--cyan); }
-    .nav-action { padding: 9px 13px; border: 1px solid rgba(117,210,221,.65); color: var(--cyan) !important; }
-    .menu-toggle { display: none; width: 44px; height: 44px; background: none; border: 1px solid rgba(255,255,255,.28); cursor: pointer; }
-    .menu-toggle svg { width: 20px; height: 20px; }
-    .hero { position: relative; overflow: hidden; min-height: 550px; color: #f5fafb; background: var(--ink); }
-    .hero::before { content: ""; position: absolute; inset: 0; opacity: .28; background-image: linear-gradient(rgba(117,210,221,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(117,210,221,.09) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(90deg, #000, transparent 82%); pointer-events: none; }
-    .hero::after { content: ""; position: absolute; right: 5vw; top: 40px; width: 330px; height: 330px; border: 1px solid rgba(117,210,221,.13); border-radius: 50%; box-shadow: 0 0 0 32px rgba(117,210,221,.025), 0 0 0 64px rgba(117,210,221,.025); pointer-events: none; }
-    .hero-inner { position: relative; z-index: 1; width: min(var(--max), calc(100% - 48px)); margin: auto; min-height: 550px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 44px; padding: 58px 0 66px; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .13em; font: 600 11px var(--mono); color: var(--cyan); }
-    .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--signal); }
-    h1 { margin: 20px 0 18px; max-width: 680px; font-size: clamp(46px, 6.5vw, 84px); font-weight: 650; line-height: .99; letter-spacing: -.055em; }
-    h1 .accent { color: var(--cyan); }
-    .hero-lede { max-width: 560px; margin: 0; color: #c7d7dc; font-size: clamp(16px, 1.6vw, 19px); }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
-    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 17px; border: 1px solid transparent; text-decoration: none; font-size: 14px; font-weight: 650; transition: transform .18s ease, background .18s ease, color .18s ease; cursor: pointer; }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { background: var(--cyan); color: var(--ink); }
-    .button-primary:hover { background: #9be1e8; }
-    .button-quiet { color: #dce8eb; border-color: rgba(255,255,255,.28); background: transparent; }
-    .button-quiet:hover { background: rgba(255,255,255,.08); }
-    .hero-meta { display: flex; gap: 24px; margin-top: 48px; color: #9cb1ba; font: 11px var(--mono); letter-spacing: .03em; }
-    .hero-meta strong { display: block; margin-bottom: 3px; color: #f5fafb; font-size: 15px; font-weight: 600; }
-    .hero-art { position: relative; z-index: 1; min-height: 380px; display: grid; place-items: center; }
-    .hero-art svg { width: min(100%, 520px); height: auto; overflow: visible; }
-    .hero-note { position: absolute; left: 4%; bottom: 15px; padding: 9px 12px; border-left: 2px solid var(--signal); background: rgba(10,27,38,.72); color: #b4c9d0; font: 10px/1.5 var(--mono); }
-    .hero-note strong { display: block; color: #fff; font-size: 11px; }
-    .hero-scroll { position: absolute; right: 0; bottom: 4px; color: #a6bac1; font: 10px var(--mono); writing-mode: vertical-rl; letter-spacing: .16em; }
-    .section { padding: 96px 24px; }
-    .section-inner { width: min(var(--max), 100%); margin: auto; }
-    .section-dark { background: var(--blue-deep); color: #f4fafb; }
-    .section-heading { display: grid; grid-template-columns: minmax(230px, .76fr) 1fr; align-items: end; gap: 36px; margin-bottom: 42px; }
-    .section-index { color: var(--signal); font: 11px var(--mono); letter-spacing: .12em; }
-    h2 { margin: 9px 0 0; font-size: clamp(31px, 4.1vw, 52px); line-height: 1.05; letter-spacing: -.045em; font-weight: 650; }
-    .section-heading p { max-width: 620px; margin: 0 0 4px auto; color: var(--muted); font-size: 16px; }
-    .section-dark .section-heading p { color: #b1c7ce; }
-    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .media-card { position: relative; min-height: 208px; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; border: 0; background: var(--white); text-align: left; cursor: pointer; transition: background .2s ease, color .2s ease; }
-    .media-card:hover { background: #edf5f6; }
-    .media-card[aria-pressed="true"] { color: #f4fafb; background: var(--blue-deep); }
-    .media-card[aria-pressed="true"] .media-era,.media-card[aria-pressed="true"] .media-summary { color: #bfd4da; }
-    .media-card[aria-pressed="true"] .media-symbol { color: var(--cyan); border-color: rgba(117,210,221,.42); }
-    .media-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-    .media-era { color: var(--muted); font: 10px var(--mono); letter-spacing: .06em; }
-    .media-symbol { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--blue); font: 700 12px var(--mono); }
-    .media-card h3 { margin: 17px 0 4px; font-size: 20px; line-height: 1.2; letter-spacing: -.025em; }
-    .media-card h3 span { display: inline-block; margin-left: 5px; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: 0; }
-    .media-summary { max-width: 320px; margin: 0; color: var(--muted); font-size: 13px; }
-    .card-arrow { position: absolute; right: 20px; bottom: 19px; font: 16px var(--mono); color: var(--signal); }
-    .media-explorer { margin-top: 30px; display: grid; grid-template-columns: .8fr 1.2fr; border: 1px solid var(--line); background: var(--white); }
-    .explorer-visual { position: relative; min-height: 365px; padding: 28px; overflow: hidden; color: #e9f4f6; background: var(--ink); }
-    .explorer-visual::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(117,210,221,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(117,210,221,.07) 1px, transparent 1px); background-size: 24px 24px; }
-    .explorer-kicker { position: relative; z-index: 2; color: var(--cyan); font: 10px var(--mono); letter-spacing: .1em; }
-    .view-switch { position: relative; z-index: 2; display: flex; justify-content: flex-end; gap: 4px; margin-top: 13px; }
-    .view-switch button { min-height: 38px; padding: 7px 10px; border: 1px solid rgba(117,210,221,.3); background: rgba(11,29,39,.56); color: #bbd0d6; font-size: 10px; cursor: pointer; }
-    .view-switch button:hover { border-color: var(--cyan); color: #fff; }
-    .view-switch button[aria-pressed="true"] { border-color: var(--cyan); background: #1d7187; color: #fff; }
-    .illustration-stage { position: relative; z-index: 2; min-height: 255px; display: grid; place-items: center; padding: 5px 0; }
-    .illustration-stage svg { width: min(100%, 370px); height: auto; overflow: visible; }
-    #device-illustration[hidden], #stack-diagram[hidden] { display: none !important; }
-    .illustration-stage .device-shell { fill: #1c4152; fill-opacity: .62; stroke: #75d2dd; stroke-width: 1.3; }
-    .illustration-stage .device-metal { fill: #93b5bf; fill-opacity: .2; stroke: #9bc6d0; stroke-width: 1.2; }
-    .illustration-stage .component { fill: #2a7789; stroke: #75d2dd; stroke-width: 1.1; }
-    .illustration-stage .component-light { fill: #75d2dd; fill-opacity: .19; stroke: #75d2dd; stroke-width: 1; }
-    .illustration-stage .component-hot { fill: #ea7651; fill-opacity: .85; stroke: #ffc1a9; stroke-width: 1; }
-    .illustration-stage .trace { fill: none; stroke: #75d2dd; stroke-opacity: .7; stroke-width: 1; }
-    .illustration-stage .leader { fill: none; stroke: #ea7651; stroke-width: 1; }
-    .illustration-stage .label { fill: #e8f4f6; font: 8px var(--mono); letter-spacing: .025em; }
-    .illustration-stage .label-muted { fill: #a9c4cc; font: 7px var(--mono); }
-    .illustration-stage .callout-dot { fill: #ea7651; }
-    .stack-diagram { position: relative; z-index: 2; width: min(100%, 310px); margin: 13px auto 15px; display: flex; flex-direction: column; gap: 6px; transform: perspective(900px) rotateX(8deg); }
-    .stack-layer { min-height: 47px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 13px; border: 1px solid rgba(117,210,221,.52); background: #1d3a4b; color: #effbfc; box-shadow: 3px 3px 0 rgba(0,0,0,.25); font-size: 12px; animation: layer-in .35s both; }
-    .stack-layer:nth-child(2) { margin: 0 8px; background: #245267; }
-    .stack-layer:nth-child(3) { margin: 0 16px; background: #1d7187; }
-    .stack-layer:nth-child(4) { margin: 0 24px; background: #3492a4; }
-    .stack-layer small { color: #b6d2d9; font: 9px var(--mono); text-align: right; }
-    @keyframes layer-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .explorer-caption { position: relative; z-index: 2; max-width: 340px; margin: 24px auto 0; color: #a9c1c8; font-size: 12px; text-align: center; }
-    .explorer-copy { padding: clamp(24px, 4vw, 44px); }
-    .explorer-copy .eyebrow { color: var(--blue); }
-    .explorer-copy h3 { margin: 10px 0 7px; font-size: clamp(25px, 3vw, 36px); line-height: 1.1; letter-spacing: -.035em; }
-    .explorer-copy .english { margin: 0; color: var(--muted); font: 12px var(--mono); }
-    .explorer-copy > p:not(.english) { color: var(--muted); }
-    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 28px; padding-top: 23px; border-top: 1px solid var(--line); }
-    .fact-label { color: var(--muted); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .fact-value { margin-top: 5px; font-size: 14px; font-weight: 620; }
-    .micro-note { margin-top: 22px; padding: 12px 14px; border-left: 2px solid var(--signal); background: var(--paper); color: var(--ink-soft); font-size: 13px; }
-    .micro-note strong { color: var(--ink); }
-    .protocol-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .tab { min-height: 44px; padding: 9px 14px; border: 1px solid rgba(203,221,226,.3); background: transparent; color: #d0e0e4; font-size: 13px; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
-    .tab:hover { border-color: var(--cyan); color: #fff; }
-    .tab[aria-selected="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--ink); font-weight: 700; }
-    .protocol-panel { display: grid; grid-template-columns: .77fr 1.23fr; min-height: 320px; border: 1px solid rgba(203,221,226,.22); }
-    .protocol-side { padding: 30px; background: rgba(8,31,44,.34); }
-    .protocol-side .eyebrow { color: var(--gold); }
-    .protocol-side h3 { margin: 12px 0 8px; font-size: clamp(27px, 3vw, 38px); line-height: 1.04; letter-spacing: -.035em; }
-    .protocol-side .category { color: #aec6ce; font-size: 13px; }
-    .protocol-side .layer-label { display: inline-flex; margin-top: 29px; padding: 7px 9px; border: 1px solid rgba(117,210,221,.43); color: var(--cyan); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
-    .protocol-content { padding: 28px 32px; }
-    .protocol-content h4 { margin: 0 0 9px; color: var(--cyan); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-    .protocol-content p { margin: 0 0 17px; color: #d1e0e4; font-size: 14px; }
-    .protocol-content ul { margin: 0; padding-left: 19px; color: #c2d4da; font-size: 13px; }
-    .protocol-content li + li { margin-top: 8px; }
-    .protocol-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
-    .protocol-pair div { padding: 12px; border-top: 1px solid rgba(117,210,221,.36); color: #d5e3e6; font-size: 12px; }
-    .protocol-pair strong { display: block; margin-bottom: 4px; color: #fff; font-size: 12px; }
-    .protocol-compare { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 12px; }
-    .protocol-compare th, .protocol-compare td { padding: 10px 12px; border: 1px solid rgba(203,221,226,.22); text-align: left; vertical-align: top; }
-    .protocol-compare th { width: 120px; color: var(--cyan); font-weight: 600; }
-    .protocol-footnote { margin-top: 16px !important; color: #9fb7bf !important; font-size: 11px !important; }
-    .flow-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; }
-    .flow-card { padding: 26px; border: 1px solid var(--line); background: var(--white); }
-    .flow-card h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.025em; }
-    .flow-card > p { margin: 0; color: var(--muted); font-size: 13px; }
-    .flow-visual { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: center; gap: 10px; margin: 31px 0 22px; }
-    .node { min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 8px; border: 1px solid var(--line); background: #f7fafb; text-align: center; }
-    .node-icon { width: 36px; height: 30px; margin-bottom: 8px; border: 1px solid var(--blue); display: grid; place-items: center; color: var(--blue); font: 9px var(--mono); }
-    .node strong { font-size: 12px; }
-    .node small { color: var(--muted); font-size: 10px; }
-    .path { position: relative; height: 36px; display: flex; flex-direction: column; justify-content: center; }
-    .path-line { height: 2px; background: var(--blue); }
-    .path-dots { position: absolute; left: 2px; top: 13px; display: flex; gap: 5px; }
-    .path-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--signal); animation: travel 2.2s linear infinite; }
-    .path-dots i:nth-child(2) { animation-delay: .35s; }.path-dots i:nth-child(3) { animation-delay: .7s; }
-    @keyframes travel { from { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateX(100px); opacity: 0; } }
-    .path-label { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); color: var(--muted); white-space: nowrap; font: 9px var(--mono); }
-    .flow-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; counter-reset: flow; }
-    .flow-step { padding: 11px 10px; border-top: 2px solid var(--line); color: var(--muted); font-size: 11px; counter-increment: flow; }
-    .flow-step::before { content: "0" counter(flow); display: block; margin-bottom: 6px; color: var(--signal); font: 10px var(--mono); }
-    .flow-step strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 12px; }
-    .collision-list { margin-top: 19px; display: grid; gap: 10px; }
-    .collision-item { display: grid; grid-template-columns: 35px 1fr; gap: 11px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
-    .collision-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--signal); font: 10px var(--mono); }
-    .collision-item p { margin: 0; color: var(--muted); font-size: 12px; }
-    .collision-item strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: 13px; }
-    .bandwidth-control { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .bandwidth-control label { font-size: 12px; font-weight: 650; }
-    .bandwidth-control select { min-height: 42px; padding: 8px 34px 8px 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
-    .share-meter { margin-top: 12px; }
-    .meter-row { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0; color: var(--muted); font: 10px var(--mono); }
-    .meter-track { height: 7px; background: var(--paper-deep); }
-    .meter-fill { height: 100%; width: 100%; background: var(--blue); transition: width .3s ease; }
-    .meter-note { margin-top: 10px !important; font-size: 11px !important; }
-    .transfer-section { background: #e5eef1; }
-    .transfer-section .section-heading p { color: var(--muted); }
-    .download-demo { display: grid; grid-template-columns: .92fr 1.08fr; border: 1px solid #b9cbd2; background: var(--white); }
-    .download-controls { padding: clamp(23px, 4vw, 38px); border-right: 1px solid #b9cbd2; }
-    .download-controls h3 { margin: 0; font-size: 24px; letter-spacing: -.03em; }
-    .download-controls > p { color: var(--muted); font-size: 13px; }
-    .control-group { margin-top: 23px; }
-    .control-group label, .control-title { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
-    .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--paper-deep); }
-    .segmented button { min-height: 44px; border: 0; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; }
-    .segmented button[aria-pressed="true"] { background: var(--white); color: var(--ink); box-shadow: 0 1px 4px rgba(21,41,54,.13); font-weight: 700; }
-    .range-input { width: 100%; accent-color: var(--blue); }
-    .range-value { display: flex; justify-content: space-between; color: var(--muted); font: 10px var(--mono); }
-    .select-field { width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
-    .token-switch { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border: 1px solid var(--line); background: #fff; text-align: left; cursor: pointer; }
-    .token-switch span:last-child { padding: 4px 7px; color: #fff; background: var(--good); font: 9px var(--mono); }
-    .token-switch[aria-pressed="false"] span:last-child { background: var(--signal); }
-    .control-hint { margin: 8px 0 0 !important; color: var(--muted); font-size: 11px !important; }
-    .download-output { min-width: 0; padding: clamp(23px, 4vw, 38px); }
-    .output-header { display: flex; justify-content: space-between; gap: 15px; align-items: start; }
-    .output-header h3 { margin: 0; font-size: 19px; }
-    .status-pill { padding: 5px 8px; border: 1px solid #9dc9bb; color: #28664f; background: #eff8f4; font: 9px var(--mono); white-space: nowrap; }
-    .status-pill.is-error { border-color: #e8aa98; color: #9b472e; background: #fff3ef; }
-    .chunk-map { display: grid; grid-template-columns: repeat(var(--chunks, 4), 1fr); gap: 5px; margin: 22px 0 12px; }
-    .chunk { min-height: 66px; display: flex; flex-direction: column; justify-content: space-between; padding: 9px; border: 1px solid #aac2cb; background: #edf4f6; color: var(--blue-deep); font: 9px var(--mono); }
-    .chunk strong { font-size: 10px; }
-    .chunk.done { border-color: var(--blue); background: #d8ecf0; }
-    .chunk.active { border-color: var(--signal); background: #fff1eb; }
-    .chunk.pending { color: #80939b; background: #f3f6f7; }
-    .file-track { height: 7px; background: var(--paper-deep); }
-    .file-progress { width: 42%; height: 100%; background: var(--signal); transition: width .35s ease; }
-    .header-trace { margin-top: 23px; padding: 17px; background: #142c3a; color: #e4eff2; }
-    .trace-label { margin-bottom: 10px; color: var(--cyan); font: 9px var(--mono); letter-spacing: .1em; }
-    .header-trace pre { margin: 0; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #d4e5e9; font: 11px/1.75 var(--mono); }
-    .header-trace .code-key { color: #f2c66c; }
-    .header-trace .code-token { color: #91d7bb; }
-    .output-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; }
-    .parallel-caveat { margin-top: 17px; padding: 12px 14px; border-left: 2px solid var(--signal); background: var(--paper); color: var(--muted); font-size: 12px; }
-    .backup-section { background: var(--ink); color: #f5fafb; }
-    .backup-section .section-heading p { color: #b6c9cf; }
-    .backup-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 24px; }
-    .rule-visual { padding: 31px; border: 1px solid rgba(117,210,221,.3); background: #1b3544; }
-    .rule-equation { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; align-items: center; }
-    .rule-number { padding: 13px 8px; text-align: center; border-right: 1px solid rgba(117,210,221,.32); }
-    .rule-number:last-child { border: 0; }
-    .rule-number strong { display: block; color: var(--cyan); font: 700 42px/.95 var(--mono); }
-    .rule-number span { display: block; margin-top: 9px; color: #cbdbdf; font-size: 11px; }
-    .copy-stack { display: grid; gap: 8px; margin-top: 27px; }
-    .copy-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 12px; border: 1px solid rgba(203,221,226,.2); color: #dbe7ea; font-size: 12px; }
-    .copy-row b { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--cyan); color: var(--cyan); font: 11px var(--mono); }
-    .copy-row small { color: #a3bdc4; font: 9px var(--mono); text-align: right; }
-    .backup-checklist { padding: 28px 30px; color: var(--ink); background: var(--white); }
-    .backup-checklist h3 { margin: 0 0 8px; font-size: 23px; }
-    .backup-checklist > p { margin: 0; color: var(--muted); font-size: 13px; }
-    .checklist { margin: 20px 0 0; padding: 0; list-style: none; }
-    .checklist li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    .checklist input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--blue); }
-    .checklist strong { display: block; color: var(--ink); font-size: 13px; }
-    .check-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; padding: 11px 12px; background: var(--paper); font: 10px var(--mono); }
-    .check-progress strong { color: var(--blue); font-size: 11px; }
-    .backup-tip { margin-top: 19px; padding: 13px 14px; border-left: 2px solid var(--gold); background: #f8f5e9; color: #5b5a4a; font-size: 12px; }
-    .backup-tip strong { color: var(--ink); }
-    .sources { padding: 50px 24px; background: #e7eef1; }
-    .sources-inner { width: min(var(--max), 100%); margin: auto; display: grid; grid-template-columns: .75fr 1.25fr; gap: 34px; }
-    .sources h2 { font-size: 24px; }
-    .sources p { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
-    .source-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
-    .source-list li { border-top: 1px solid var(--line); }
-    .source-list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 43px; color: var(--ink-soft); text-decoration: none; font-size: 11px; }
-    .source-list a:hover { color: var(--blue); text-decoration: underline; }
-    .source-list span { color: var(--muted); font: 9px var(--mono); white-space: nowrap; }
-    .site-footer { padding: 20px 24px; background: var(--ink); color: #b4c8ce; }
-    .footer-inner { width: min(var(--max), 100%); margin: auto; display: flex; justify-content: space-between; gap: 16px; align-items: center; font: 10px var(--mono); }
-    .footer-inner a { color: var(--cyan); text-decoration: none; }
-    .footer-inner a:hover { text-decoration: underline; }
-    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .55s ease, transform .55s ease; }
-    .reveal.is-visible { opacity: 1; transform: none; }
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr .82fr; gap: 18px; }
-      .hero-art { min-height: 290px; }
-      .section-heading { grid-template-columns: 1fr; gap: 16px; }
-      .section-heading p { margin: 0; }
-      .flow-grid { grid-template-columns: 1fr; }
-      .backup-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 680px) {
-      html { scroll-padding-top: 72px; }
-      .header-inner { width: calc(100% - 32px); min-height: 62px; }
-      .brand { font-size: 13px; }
-      .menu-toggle { display: grid; place-items: center; }
-      .nav-links { position: absolute; top: 61px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px; background: var(--ink); border-bottom: 1px solid rgba(117,210,221,.2); }
-      .nav-links.is-open { display: flex; }
-      .nav-links a { padding: 12px 8px; border-bottom: 1px solid rgba(203,221,226,.12); }
-      .nav-action { margin-top: 8px; text-align: center; border-bottom: 1px solid rgba(117,210,221,.65) !important; }
-      .hero-inner { width: calc(100% - 36px); display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 56px 0 55px; }
-      .hero { min-height: auto; }
-      .hero-inner { min-height: auto; }
-      .hero-art { min-height: 245px; margin-top: 14px; }
-      .hero-art svg { max-height: 290px; }
-      .hero-note { left: 0; bottom: -4px; }
-      .hero-meta { margin-top: 32px; gap: 18px; }
-      .hero-scroll { display: none; }
-      .section { padding: 66px 18px; }
-      .section-heading { margin-bottom: 27px; }
-      .timeline { grid-template-columns: 1fr 1fr; }
-      .media-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-      .media-card { min-height: 190px; padding: 15px; }
-      .media-card h3 { font-size: 17px; }
-      .media-card h3 span { display: block; margin: 4px 0 0; }
-      .media-summary { padding-right: 10px; font-size: 12px; }
-      .card-arrow { right: 13px; bottom: 14px; }
-      .media-explorer { grid-template-columns: 1fr; }
-      .explorer-visual { min-height: 315px; }
-      .facts { gap: 15px; }
-      .protocol-panel { grid-template-columns: 1fr; }
-      .protocol-side { padding: 23px; }
-      .protocol-side .layer-label { margin-top: 15px; }
-      .protocol-content { padding: 23px; }
-      .flow-card { padding: 20px; }
-      .flow-visual { grid-template-columns: .9fr 1.1fr .9fr; gap: 5px; }
-      .node { min-height: 90px; padding: 8px 3px; }
-      .node strong { font-size: 10px; }
-      .node small { font-size: 9px; }
-      .flow-steps { grid-template-columns: 1fr 1fr; }
-      .download-demo { grid-template-columns: 1fr; }
-      .download-controls { border-right: 0; border-bottom: 1px solid #b9cbd2; }
-      .chunk { padding: 6px; min-height: 56px; font-size: 8px; }
-      .chunk strong { font-size: 9px; }
-      .rule-visual { padding: 22px 16px; }
-      .rule-number strong { font-size: 35px; }
-      .rule-number span { font-size: 10px; }
-      .copy-row { grid-template-columns: 34px 1fr; }
-      .copy-row small { grid-column: 2; text-align: left; }
-      .backup-checklist { padding: 23px 20px; }
-      .sources { padding: 42px 18px; }
-      .sources-inner { grid-template-columns: 1fr; gap: 20px; }
-      .source-list { grid-template-columns: 1fr; }
-      .footer-inner { align-items: start; flex-direction: column; }
-    }
-    @media (max-width: 390px) {
-      .timeline { grid-template-columns: 1fr; }
-      .media-card { min-height: 165px; }
-      .hero-meta { gap: 11px; }
-      .hero-meta strong { font-size: 13px; }
-      .protocol-tabs { display: grid; grid-template-columns: 1fr 1fr; }
-      .tab { padding: 8px; }
-      .protocol-pair { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -356,11 +29,11 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div>
-          <div class="eyebrow">An Atlas of Storage · 01 / 09</div>
-          <h1 id="hero-title">資料，<br>住在<span class="accent">哪裡？</span></h1>
+          <p class="eyebrow">儲存媒介互動圖譜</p>
+          <h1 id="hero-title">資料，<br>住在哪裡？</h1>
           <p class="hero-lede">從磁帶上的磁性排列，到雲端服務的資料中心。看懂資料如何被寫進媒介、如何穿過網路，也看懂一份備份該如何留下退路。</p>
-          <div class="hero-actions"><a class="button button-primary" href="#media">從媒介開始 <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="#range">直接看接續下載</a></div>
-          <div class="hero-meta"><div><strong>09</strong>種媒介與儲存形態</div><div><strong>06</strong>類常見儲存協定</div><div><strong>01</strong>份可執行的備份檢查</div></div>
+          <div class="hero-actions"><a class="button button-primary" href="#media">從媒介開始</a><a class="button button-quiet" href="#range">直接看接續下載</a></div>
+          <div class="hero-meta"><div><strong>9</strong>種媒介與儲存形態</div><div><strong>6</strong>類常見儲存協定</div><div><strong>1</strong>份備份檢查清單</div></div>
         </div>
         <div class="hero-art" aria-label="資料從裝置控制器進入儲存層的示意圖" role="img">
           <svg viewBox="0 0 550 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -380,18 +53,18 @@
             <g stroke="#EA7651" stroke-width="1"><path d="M103 77h37"/><path d="M395 312h-40"/><path d="M119 309h35"/></g>
             <g fill="#75D2DD"><circle cx="196" cy="83" r="2"/><circle cx="226" cy="228" r="2"/><circle cx="344" cy="270" r="2"/><circle cx="406" cy="170" r="2"/></g>
           </svg>
-          <div class="hero-note"><strong>WRITE PATH / 001</strong>應用程式 → 控制器 → 可持久化的位元</div>
-          <div class="hero-scroll" aria-hidden="true">SCROLL TO EXPLORE</div>
+          <div class="hero-note"><strong>寫入路徑</strong>應用程式、控制器，再到可持久化的位元</div>
         </div>
       </div>
     </section>
 
     <section class="section" id="media" aria-labelledby="media-title">
       <div class="section-inner">
-        <div class="section-heading reveal"><div><div class="section-index">01 — 媒介的演進</div><h2 id="media-title">同一份資料，<br>九種住法。</h2></div><p>按下媒介卡片，拆開它的寫入路徑與內部層次。磁帶、硬碟與 SSD 直接保存位元；NAS、儲存伺服器與雲端則是把媒介、控制器與網路服務組合起來。</p></div>
+        <div class="section-heading reveal"><div><div class="section-index">媒介的演進</div><h2 id="media-title">同一份資料，<br>九種住法。</h2></div><p>按下媒介卡片，拆開它的寫入路徑與內部層次。磁帶、硬碟與 SSD 直接保存位元；NAS、儲存伺服器與雲端則是把媒介、控制器與網路服務組合起來。</p></div>
         <div class="timeline reveal" id="media-cards" aria-label="選擇一種儲存媒介"></div>
-        <div class="media-explorer reveal" aria-live="polite">
-          <div class="explorer-visual" id="visual-pane" data-view="cutaway"><div class="explorer-kicker">DEVICE / MEDIA CROSS-SECTION</div><div class="view-switch" role="group" aria-label="裝置構造檢視模式"><button type="button" data-view-mode="cutaway" aria-pressed="true">透視剖面</button><button type="button" data-view-mode="layers" aria-pressed="false">分層拆解</button></div><div class="illustration-stage" id="device-illustration"></div><div class="stack-diagram" id="stack-diagram" hidden></div><p class="explorer-caption" id="stack-caption"></p></div>
+        <div class="media-explorer reveal">
+          <p class="visually-hidden" id="media-status" role="status" aria-live="polite"></p>
+          <div class="explorer-visual" id="visual-pane" data-view="cutaway"><div class="explorer-kicker">裝置與媒介剖面</div><div class="view-switch" role="group" aria-label="裝置構造檢視模式"><button type="button" data-view-mode="cutaway" aria-pressed="true">透視剖面</button><button type="button" data-view-mode="layers" aria-pressed="false">分層拆解</button></div><div class="illustration-stage" id="device-illustration"></div><div class="stack-diagram" id="stack-diagram" hidden></div><p class="explorer-caption" id="stack-caption"></p></div>
           <div class="explorer-copy"><div class="eyebrow">可分層拆解</div><h3 id="media-detail-title"></h3><p class="english" id="media-detail-english"></p><p id="media-detail-copy"></p><div class="facts" id="media-facts"></div><div class="micro-note" id="media-note"></div></div>
         </div>
       </div>
@@ -399,7 +72,7 @@
 
     <section class="section section-dark" id="protocols" aria-labelledby="protocol-title">
       <div class="section-inner">
-        <div class="section-heading reveal"><div><div class="section-index">02 — 協定的語言</div><h2 id="protocol-title">不是每個「磁碟」<br>都在傳檔案。</h2></div><p>檔案協定讓用戶端以檔名、資料夾與權限操作遠端檔案；區塊協定則把遠端容量呈現成磁碟區塊。選協定時，先確認你要共享的是「檔案」還是「區塊」。</p></div>
+        <div class="section-heading reveal"><div><div class="section-index">協定如何交談</div><h2 id="protocol-title">不是每個「磁碟」<br>都在傳檔案。</h2></div><p>檔案協定讓用戶端以檔名、資料夾與權限操作遠端檔案；區塊協定則把遠端容量呈現成磁碟區塊。選協定時，先確認你要共享的是「檔案」還是「區塊」。</p></div>
         <div class="protocol-tabs reveal" role="tablist" aria-label="選擇儲存協定"></div>
         <article class="protocol-panel reveal" id="protocol-panel" role="tabpanel" aria-live="polite"></article>
         <p class="protocol-footnote reveal">小提醒：Samba 是跨平台的 SMB/CIFS 實作，不是 SMB 的另一個版本；CIFS 通常指 SMB 的早期方言。SFTP 是 SSH File Transfer Protocol，名稱相似，但不是 FTP 加密版。</p>
@@ -408,22 +81,22 @@
 
     <section class="section" id="flow" aria-labelledby="flow-title">
       <div class="section-inner">
-        <div class="section-heading reveal"><div><div class="section-index">03 — 資料的路徑</div><h2 id="flow-title">一次讀取，<br>經過幾個接力點？</h2></div><p>應用程式提出讀取請求；作業系統與協定堆疊把它封裝，網路設備逐跳轉送，伺服器解讀請求、從媒介取出位元，再把回應送回來。</p></div>
+        <div class="section-heading reveal"><div><div class="section-index">資料傳輸路徑</div><h2 id="flow-title">一次讀取，<br>經過幾個接力點？</h2></div><p>應用程式提出讀取請求；作業系統與協定堆疊把它封裝，網路設備逐跳轉送，伺服器解讀請求、從媒介取出位元，再把回應送回來。</p></div>
         <div class="flow-grid">
           <article class="flow-card reveal"><h3>從檔案到網路封包</h3><p>以下用 NAS 分享資料夾為例。實際的快取、加密、封包切分與重傳會依協定與作業系統而異。</p>
-            <div class="flow-visual" aria-label="用戶端經由交換器與網路抵達 NAS 的資料路徑">
-              <div class="node"><span class="node-icon">APP</span><strong>用戶端</strong><small>檔案請求</small></div><div class="path"><span class="path-label">SMB / NFS / HTTPS</span><div class="path-line"></div><div class="path-dots" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="node"><span class="node-icon">NAS</span><strong>儲存端</strong><small>媒介 + 檔案系統</small></div>
+            <div class="flow-visual" role="img" aria-label="用戶端經由交換器與網路抵達 NAS 的資料路徑">
+              <div class="node"><span class="node-icon">App</span><strong>用戶端</strong><small>檔案請求</small></div><div class="path"><span class="path-label">SMB / NFS / HTTPS</span><div class="path-line"></div><span class="flow-packet" aria-hidden="true"></span></div><div class="node"><span class="node-icon">NAS</span><strong>儲存端</strong><small>媒介 + 檔案系統</small></div>
             </div>
             <div class="flow-steps"><div class="flow-step"><strong>提出操作</strong>開檔、讀取或寫入</div><div class="flow-step"><strong>封裝與路由</strong>協定 → TCP/IP / 網路</div><div class="flow-step"><strong>服務端取資料</strong>權限、快取、媒介 I/O</div><div class="flow-step"><strong>回應與校驗</strong>傳回資料、錯誤或狀態</div></div>
           </article>
           <article class="flow-card reveal"><h3>「碰撞」常是頻寬競用</h3><p>現代家庭網路談下載變慢，多半是媒介共享或路徑壅塞，而不是乙太網路封包真的撞在一起。</p>
             <div class="collision-list">
-              <div class="collision-item"><span class="collision-icon">01</span><p><strong>舊式共享乙太網路</strong>半雙工、共用媒介會有碰撞；交換式全雙工連線大幅改變了這種情境。</p></div>
-              <div class="collision-item"><span class="collision-icon">02</span><p><strong>Wi‑Fi 空中時間</strong>裝置共用無線頻道，先聽後傳以降低衝突；干擾、隱藏節點仍可能造成重送。</p></div>
-              <div class="collision-item"><span class="collision-icon">03</span><p><strong>壅塞與競用</strong>多條流量經過同一瓶頸時會排隊、延遲或丟包；TCP 會調整傳送節奏並可能重傳。</p></div>
+              <div class="collision-item"><span class="collision-icon">LAN</span><p><strong>舊式共享乙太網路</strong>半雙工、共用媒介會有碰撞；交換式全雙工連線大幅改變了這種情境。</p></div>
+              <div class="collision-item"><span class="collision-icon">Wi‑Fi</span><p><strong>Wi‑Fi 空中時間</strong>裝置共用無線頻道，先聽後傳以降低衝突；干擾、隱藏節點仍可能造成重送。</p></div>
+              <div class="collision-item"><span class="collision-icon">TCP</span><p><strong>壅塞與競用</strong>多條流量經過同一瓶頸時會排隊、延遲或丟包；TCP 會調整傳送節奏並可能重傳。</p></div>
             </div>
             <div class="bandwidth-control"><label for="streams">共享一條假設 800 Mb/s 的瓶頸</label><select id="streams"><option value="1">1 條流</option><option value="2">2 條流</option><option value="4" selected>4 條流</option><option value="8">8 條流</option></select></div>
-            <div class="share-meter"><div class="meter-row"><span>理想平均分配（示意）</span><strong id="share-value">約 200 Mb/s / 流</strong></div><div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div></div>
+            <div class="share-meter"><div class="meter-row"><span>理想平均分配（示意）</span><strong id="share-value">約 200 Mb/s / 流</strong></div><div class="meter-track" role="meter" aria-label="單一資料流的理想頻寬比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><div class="meter-fill" id="meter-fill"></div></div></div>
             <p class="meter-note">僅為公平共享的簡化算例，不是實際測速預測。Wi‑Fi 協調、TCP 擁塞控制與設備負載會讓結果不同。</p>
           </article>
         </div>
@@ -432,19 +105,19 @@
 
     <section class="section transfer-section" id="range" aria-labelledby="range-title">
       <div class="section-inner">
-        <div class="section-heading reveal"><div><div class="section-index">04 — Range × Token</div><h2 id="range-title">下載中斷，<br>從位元組接回。</h2></div><p>HTTP Range 讓用戶端請求表徵資料的一段位元組。搭配 ETag 驗證，可判斷遠端檔案是否仍是同一版本；Token 則負責通過存取驗證，兩者分工不同。</p></div>
+        <div class="section-heading reveal"><div><div class="section-index">Range 與 Token</div><h2 id="range-title">下載中斷，<br>從位元組接回。</h2></div><p>HTTP Range 讓用戶端請求表徵資料的一段位元組。搭配 ETag 驗證，可判斷遠端檔案是否仍是同一版本；Token 則負責通過存取驗證，兩者分工不同。</p></div>
         <div class="download-demo reveal">
           <div class="download-controls">
             <h3>下載請求實驗室</h3><p>調整參數，看請求標頭、分段與伺服器回應如何變化。這是互動示意，不會真的連線或下載檔案。</p>
             <div class="control-group"><span class="control-title">傳輸模式</span><div class="segmented"><button type="button" data-mode="resume" aria-pressed="true">接續下載</button><button type="button" data-mode="parallel" aria-pressed="false">並行下載</button></div></div>
-            <div class="control-group" id="resume-group"><label for="downloaded">已下載到檔案的比例</label><input class="range-input" id="downloaded" type="range" min="10" max="90" step="10" value="40"><div class="range-value"><span>0%</span><strong id="downloaded-value">40% · 約 960 MiB</strong><span>100%</span></div></div>
+            <div class="control-group" id="resume-group"><label for="downloaded">已下載到檔案的比例</label><input class="range-input" id="downloaded" type="range" min="10" max="90" step="10" value="40"><div class="range-value"><span>0%</span><strong id="downloaded-value">40%（約 960 MiB）</strong><span>100%</span></div></div>
             <div class="control-group" id="parallel-group" hidden><label for="parallel-count">分割成幾個 Range 請求</label><select class="select-field" id="parallel-count"><option value="2">2 段</option><option value="3">3 段</option><option value="4" selected>4 段</option><option value="6">6 段</option></select><p class="control-hint">每段帶自己的位元組範圍，接收後按 offset 寫回正確位置。</p></div>
-            <div class="control-group"><span class="control-title">授權 Token 狀態</span><button class="token-switch" id="token-switch" type="button" aria-pressed="true"><span>短效 Bearer token</span><span id="token-status">VALID</span></button><p class="control-hint">Token 是存取憑證，不是 Range 機制本身。也可能使用 Cookie 等其他驗證方式。</p></div>
+            <div class="control-group"><span class="control-title">授權 Token 狀態</span><button class="token-switch" id="token-switch" type="button" aria-pressed="true"><span>短效 Bearer token</span><span id="token-status">有效</span></button><p class="control-hint">Token 是存取憑證，不是 Range 機制本身。也可能使用 Cookie 等其他驗證方式。</p></div>
           </div>
           <div class="download-output">
-            <div class="output-header"><h3>同一個 2,400 MiB 檔案</h3><span class="status-pill" id="response-status">預期回應 · 206</span></div>
-            <div class="chunk-map" id="chunk-map" style="--chunks:4" aria-label="檔案區段接收狀態"></div><div class="file-track" aria-hidden="true"><div class="file-progress" id="file-progress"></div></div>
-            <div class="header-trace"><div class="trace-label">HTTP EXCHANGE / 示意</div><pre id="header-trace-code"></pre></div>
+            <div class="output-header"><h3>同一個 2,400 MiB 檔案</h3><span class="status-pill" id="response-status" aria-live="polite">預期回應：206</span></div>
+            <div class="chunk-map" id="chunk-map" role="group" aria-label="檔案區段接收狀態"></div><div class="file-track" id="download-progress" role="progressbar" aria-label="檔案接收進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><div class="file-progress" id="file-progress"></div></div>
+            <div class="header-trace"><div class="trace-label">HTTP 請求與回應示意</div><pre id="header-trace-code"></pre></div>
             <p class="output-note" id="output-note"></p>
             <div class="parallel-caveat"><strong>速度不保證倍增：</strong>並行請求可能繞過單一流量限制，但也會增加連線與伺服器負載；瓶頸若在磁碟、網路或服務端限速，開更多段不會創造額外頻寬。</div>
           </div>
@@ -454,10 +127,10 @@
 
     <section class="section backup-section" id="backup" aria-labelledby="backup-title">
       <div class="section-inner">
-        <div class="section-heading reveal"><div><div class="section-index">05 — 留下退路</div><h2 id="backup-title">3–2–1，<br>讓故障不是句點。</h2></div><p>備份不是同步。同步會把刪除或錯誤一起複製；可恢復的備份需要多份副本、不同風險域、異地存放與定期還原測試。</p></div>
+        <div class="section-heading reveal"><div><div class="section-index">備份與還原</div><h2 id="backup-title">3–2–1，<br>讓故障不是句點。</h2></div><p>備份不是同步。同步會把刪除或錯誤一起複製；可恢復的備份需要多份副本、不同風險域、異地存放與定期還原測試。</p></div>
         <div class="backup-grid">
           <div class="rule-visual reveal"><div class="rule-equation"><div class="rule-number"><strong>3</strong><span>份資料副本</span></div><div class="rule-number"><strong>2</strong><span>種不同媒介</span></div><div class="rule-number"><strong>1</strong><span>份放在異地</span></div></div>
-            <div class="copy-stack"><div class="copy-row"><b>01</b><span>工作中的原始資料</span><small>筆電 / SSD</small></div><div class="copy-row"><b>02</b><span>本地備份，版本化或快照</span><small>NAS / HDD</small></div><div class="copy-row"><b>03</b><span>異地副本，離線輪替或加密雲端</span><small>OFFSITE</small></div></div>
+            <div class="copy-stack"><div class="copy-row"><b>原始</b><span>工作中的資料</span><small>筆電 / SSD</small></div><div class="copy-row"><b>本地</b><span>本地備份，版本化或快照</span><small>NAS / HDD</small></div><div class="copy-row"><b>異地</b><span>異地副本，離線輪替或加密雲端</span><small>OFFSITE</small></div></div>
           </div>
           <div class="backup-checklist reveal"><h3>用這份清單檢查你的備份</h3><p>勾選代表你已確認該項，不會上傳或儲存任何個人資料。</p>
             <ul class="checklist" id="backup-checklist">
@@ -473,261 +146,20 @@
       </div>
     </section>
 
-    <section class="sources" aria-labelledby="sources-title"><div class="sources-inner"><div><div class="section-index">FURTHER READING</div><h2 id="sources-title">延伸閱讀</h2><p>協定與備份說明以標準文件及官方文件為參考；年代與媒介結構為概念導覽，實際實作會依型號與系統而異。</p></div><ul class="source-list">
-      <li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-and-cifs-protocol-overview" target="_blank" rel="noreferrer">Microsoft：SMB 與 CIFS 概覽 <span>SMB / CIFS ↗</span></a></li>
-      <li><a href="https://www.samba.org/samba/what_is_samba.html" target="_blank" rel="noreferrer">Samba 官方：What is Samba? <span>SMB 實作 ↗</span></a></li>
-      <li><a href="https://www.rfc-editor.org/rfc/rfc8881.html" target="_blank" rel="noreferrer">RFC 8881：NFSv4.1 <span>NFS ↗</span></a></li>
-      <li><a href="https://www.rfc-editor.org/rfc/rfc959.html" target="_blank" rel="noreferrer">RFC 959：FTP <span>FTP ↗</span></a></li>
-      <li><a href="https://www.rfc-editor.org/rfc/rfc4217.html" target="_blank" rel="noreferrer">RFC 4217：FTP over TLS <span>FTPS ↗</span></a></li>
-      <li><a href="https://man.openbsd.org/sftp.1" target="_blank" rel="noreferrer">OpenBSD 手冊：sftp <span>SFTP ↗</span></a></li>
-      <li><a href="https://www.rfc-editor.org/rfc/rfc4918.html" target="_blank" rel="noreferrer">RFC 4918：WebDAV <span>WebDAV ↗</span></a></li>
-      <li><a href="https://www.rfc-editor.org/rfc/rfc7143.html" target="_blank" rel="noreferrer">RFC 7143：iSCSI <span>區塊傳輸 ↗</span></a></li>
-      <li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-14" target="_blank" rel="noreferrer">RFC 9110 §14：Range Requests <span>HTTP Range ↗</span></a></li>
-      <li><a href="https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf" target="_blank" rel="noreferrer">CISA：Data Backup Options <span>3–2–1 ↗</span></a></li>
+    <section class="sources" aria-labelledby="sources-title"><div class="sources-inner"><div><div class="section-index">延伸資料</div><h2 id="sources-title">延伸閱讀</h2><p>協定與備份說明以標準文件及官方文件為參考；年代與媒介結構為概念導覽，實際實作會依型號與系統而異。</p></div><ul class="source-list">
+      <li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-and-cifs-protocol-overview" target="_blank" rel="noreferrer">Microsoft：SMB 與 CIFS 概覽 <span>SMB / CIFS</span></a></li>
+      <li><a href="https://www.samba.org/samba/what_is_samba.html" target="_blank" rel="noreferrer">Samba 官方：What is Samba? <span>SMB 實作</span></a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc8881.html" target="_blank" rel="noreferrer">RFC 8881：NFSv4.1 <span>NFS</span></a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc959.html" target="_blank" rel="noreferrer">RFC 959：FTP <span>FTP</span></a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc4217.html" target="_blank" rel="noreferrer">RFC 4217：FTP over TLS <span>FTPS</span></a></li>
+      <li><a href="https://man.openbsd.org/sftp.1" target="_blank" rel="noreferrer">OpenBSD 手冊：sftp <span>SFTP</span></a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc4918.html" target="_blank" rel="noreferrer">RFC 4918：WebDAV <span>WebDAV</span></a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc7143.html" target="_blank" rel="noreferrer">RFC 7143：iSCSI <span>區塊傳輸</span></a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-14" target="_blank" rel="noreferrer">RFC 9110 §14：Range Requests <span>HTTP Range</span></a></li>
+      <li><a href="https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf" target="_blank" rel="noreferrer">CISA：Data Backup Options <span>3–2–1</span></a></li>
     </ul></div></section>
   </main>
-  <footer class="site-footer"><div class="footer-inner"><span>資料的去處 — 儲存媒介互動圖譜</span><span>DESIGNED TO TRACE THE WRITE PATH</span><a href="#top">回到頂端 ↑</a></div></footer>
-
-  <script>
-    const media = [
-      {id:'tape',era:'1950s → 現在',mark:'01 / TAPE',title:'磁帶',english:'Magnetic tape',summary:'磁頭讀寫磁性塗層；容量大、成本低，但多為循序存取。',copy:'位元以磁性方向或磁通轉換編碼在長條磁帶上。讀寫頭與磁帶接觸或近接；想讀取較後面的資料，必須先定位並捲帶，因此常用於長期備份與封存。',write:'磁頭改變磁性排列',access:'循序定位',layers:[['磁帶表層','磁性顆粒記錄資料'],['基膜','提供帶材支撐'],['磁頭與導帶機構','控制讀寫、張力與定位'],['磁帶機控制器','編碼、緩衝與錯誤校正']],caption:'資料沿帶長排列；定位到目標區段後才開始讀寫。',note:'適合冷資料與大規模備份；隨機存取與頻繁改寫並非強項。'},
-      {id:'hdd',era:'1956 → 現在',mark:'02 / HDD',title:'傳統硬碟',english:'Hard Disk Drive',summary:'旋轉碟片、磁頭與致動器協同定位磁軌與磁區。',copy:'硬碟把資料寫在高速旋轉的磁性碟片上。致動器移動讀寫頭到目標磁軌，磁頭改變或感測表面磁化狀態；控制器將邏輯區塊映射到實際位置並處理錯誤更正。',write:'改變碟片表面磁化狀態',access:'磁頭尋道 + 旋轉等待',layers:[['主機介面','SATA / SAS 傳遞區塊命令'],['控制器與快取','排程、錯誤校正、快取'],['致動器 + 讀寫頭','沿磁軌尋道並感測磁場'],['磁性碟片','旋轉表面保存資料磁區']],caption:'一個 I/O 要等待磁頭尋道與碟片旋轉抵達目標位置。',note:'斷電不會像 DRAM 一樣立即失去資料；但震動、磨耗與機械故障仍需納入備份風險。'},
-      {id:'floppy',era:'1970s → 2000s',mark:'03 / FD',title:'磁片',english:'Floppy Disk',summary:'可彎曲的磁性圓盤裝在外殼中，由磁頭接觸表面讀寫。',copy:'軟碟（磁片）把磁性材料塗佈在可彎曲的圓盤上。磁片旋轉時，讀寫頭沿磁軌移動；磁片與磁碟機的機械結構一起，限制了容量、速度與可靠性。',write:'磁頭磁化磁軌上的區段',access:'磁軌 + 磁區',layers:[['硬殼或保護套','防塵、維持形狀'],['磁性塗層','圓盤表面承載磁化資料'],['滑片 / 開口','讓磁頭接觸盤面'],['磁碟機磁頭','定位磁軌並讀寫訊號']],caption:'可移除式磁性媒介，讀寫頭在磁碟機內與盤面協作。',note:'今日多作為歷史媒介；軟碟不等於硬碟，兩者都用磁性記錄但機構與密度差異很大。'},
-      {id:'ssd',era:'1980s → 現在',mark:'04 / SSD',title:'固態硬碟',english:'Solid-State Drive',summary:'NAND Flash、控制器與 FTL 將邏輯位址映射到實體頁面。',copy:'SSD 以 NAND Flash 儲存電荷狀態。控制器把主機的邏輯位址透過 Flash Translation Layer（FTL）映射到 NAND 頁面；讀取通常按頁進行，而抹除以更大的區塊為單位，並由韌體處理磨耗平均與錯誤更正。',write:'在 NAND 儲存單元寫入電荷狀態',access:'電子式位址映射',layers:[['主機介面','SATA / NVMe 傳遞命令'],['SSD 控制器','排程、ECC、磨耗平均'],['FTL 映射表','邏輯區塊 → 實體頁面'],['NAND Flash','頁面寫入；區塊抹除']],caption:'主機看到連續區塊，控制器在內部管理分散的 NAND 頁面。',note:'NAND 通常不能像覆寫 RAM 一樣原位反覆改寫；控制器需要搬移有效資料、回收區塊。'},
-      {id:'usb',era:'2000s → 現在',mark:'05 / USB',title:'USB 隨身碟',english:'USB Flash Drive',summary:'常見組合是 USB 控制器加 NAND Flash，插上即透過 USB 傳輸。',copy:'常見的 USB 隨身碟不是另一種記憶原理，而是把 USB 介面、控制器和 NAND Flash 裝在小型裝置裡。主機送出區塊讀寫命令，控制器再管理實際 Flash 儲存位置。',write:'由內部控制器管理 NAND 寫入',access:'隨插式區塊裝置',layers:[['USB 插頭與 PHY','USB 裝置連線與傳輸'],['裝置控制器','USB 命令、錯誤校正'],['Flash Translation Layer','邏輯磁區與實體 Flash 映射'],['NAND Flash','保存資料電荷狀態']],caption:'小型外殼內仍有控制器與非揮發性儲存晶片。',note:'「USB disk」也可能指 USB 外接硬碟；這裡的隨身碟指常見 USB Flash Drive。'},
-      {id:'card',era:'1990s → 現在',mark:'06 / CARD',title:'記憶卡',english:'Memory Card',summary:'SD、microSD 等卡片，將 Flash 與控制電路裝入可移除媒介。',copy:'記憶卡的核心多為 NAND Flash，另外包含控制器、接點與卡片規格定義的命令介面。相機或手機透過卡片介面讀寫；卡片小、易攜，但容量、速度等級與控制器品質因型號而異。',write:'控制器管理 NAND 寫入',access:'卡片介面 / 區塊存取',layers:[['接點與卡片介面','SD / microSD 命令與匯流排'],['卡片控制器','位址轉換、錯誤管理'],['NAND Flash 晶片','頁面寫入、區塊抹除'],['卡片封裝','保護晶片並提供可移除接點']],caption:'卡片是介面、控制器、封裝與 Flash 的整合，不是 NAND 的同義詞。',note:'速度等級是規格化的最低持續寫入能力分類；選卡還需確認主機支援與工作負載。'},
-      {id:'storage',era:'1990s → 現在',mark:'07 / SERVER',title:'儲存伺服器',english:'Storage Server',summary:'通用伺服器接上磁碟陣列，提供檔案、區塊或物件服務。',copy:'儲存伺服器是更廣義的系統：伺服器硬體、作業系統、儲存控制器、磁碟或 Flash，再加上檔案系統、RAID 或儲存軟體。它可提供網路檔案共享，也能提供區塊裝置或物件 API。',write:'I/O 經控制器、檔案系統與儲存層',access:'檔案 / 區塊 / 物件均可',layers:[['用戶端協定','SMB / NFS / iSCSI / S3 API'],['伺服器作業系統','權限、快取、檔案系統'],['儲存控制層','RAID、池化、快照'],['磁碟櫃與媒介','HDD / SSD / NVMe 等']],caption:'伺服器不等於單一媒介；軟體與硬體層共同提供儲存服務。',note:'RAID 可以改善可用性或效能，但不是獨立備份；錯誤刪除或勒索仍可能同步影響陣列。'},
-      {id:'nas',era:'2000s → 現在',mark:'08 / NAS',title:'網路儲存',english:'Network Attached Storage',summary:'NAS 專注於網路檔案服務，常見 SMB / NFS 共享資料夾。',copy:'NAS 通常是專用或精簡型儲存設備，內含處理器、作業系統、磁碟與網路服務。用戶端用檔案協定掛載共享目錄；NAS 再把檔案操作交給檔案系統與媒介。與「儲存伺服器」相比，NAS 著重用途與檔案共享形式。',write:'網路檔案操作落到本機儲存',access:'LAN 檔案共享',layers:[['用戶端與 LAN','筆電、工作站、網路'],['檔案服務','SMB / NFS 權限與共享'],['NAS 系統','作業系統、檔案系統、快照'],['磁碟與控制器','多顆 HDD / SSD 組成儲存池']],caption:'網路上的共用資料夾，背後仍是本機檔案系統與實體媒介。',note:'NAS 不是備份的同義詞。若只有 NAS 一份副本，它仍可能遭遇硬體故障、誤刪或惡意加密。'},
-      {id:'cloud',era:'2000s → 現在',mark:'09 / CLOUD',title:'雲端服務',english:'Cloud Storage',summary:'資料寫入遠端資料中心，由服務商管理複寫、擴充與存取 API。',copy:'「雲端」不是一台漂浮的硬體，而是透過網路使用的遠端儲存服務。資料會進入服務商的伺服器與儲存系統，背後可能採用複寫、分散式區塊或物件儲存；使用者透過同步用戶端或 API 操作。',write:'API / 用戶端將資料傳至遠端服務',access:'遠端服務 / 物件或檔案 API',layers:[['本機 App / SDK','檔案同步、HTTPS API'],['網路與驗證','TLS、身分與權限 Token'],['雲端儲存服務','命名空間、版本、複寫'],['資料中心媒介','分散式 HDD / SSD / 磁帶']],caption:'服務抽象化了設備位置，但資料最後仍落在實體資料中心媒介。',note:'同步不等於備份。雲端副本要能抵抗誤刪，應確認版本保留、刪除保護與帳號復原流程。'}
-    ];
-
-    const deviceDrawings = {
-      tape: `<g>
-        <path class="device-shell" d="M84 42h232l24 22v147H72V55l12-13Z"/><path class="device-metal" d="M84 42h232l24 22H96L72 55l12-13Z"/><path class="trace" d="M93 65h222v130H84V66Z"/>
-        <circle class="component-light" cx="144" cy="126" r="42"/><circle class="trace" cx="144" cy="126" r="31"/><circle class="trace" cx="144" cy="126" r="19"/><circle class="component" cx="144" cy="126" r="9"/><circle class="component-hot" cx="144" cy="126" r="3"/>
-        <circle class="component-light" cx="267" cy="126" r="42"/><circle class="trace" cx="267" cy="126" r="31"/><circle class="trace" cx="267" cy="126" r="19"/><circle class="component" cx="267" cy="126" r="9"/>
-        <path d="M144 84c17 0 30 8 40 24l35 34c10 9 27 11 48 8" fill="none" stroke="#e6b94b" stroke-width="4" stroke-linecap="round"/><path class="trace" d="M118 100a31 31 0 0 1 47-6m75 57a31 31 0 0 0 42-8"/>
-        <path class="leader" d="M103 80 69 62H26m175 32 25-35h70m-9 65 47-20h42"/><circle class="callout-dot" cx="103" cy="80" r="3"/><circle class="callout-dot" cx="201" cy="94" r="3"/><circle class="callout-dot" cx="309" cy="124" r="3"/>
-        <text class="label" x="22" y="58">REEL</text><text class="label" x="298" y="54">MAGNETIC TAPE</text><text class="label" x="333" y="117">HEAD</text><text class="label-muted" x="93" y="223">CASSETTE SHELL / TAPE PATH</text>
-      </g>`,
-      hdd: `<g>
-        <path class="device-shell" d="M70 48h250q13 0 13 13v137q0 14-13 14H70q-13 0-13-14V61q0-13 13-13Z"/><path class="device-metal" d="M73 55h244v13H73z"/><circle class="component-light" cx="176" cy="132" r="73"/><circle class="trace" cx="176" cy="132" r="61"/><circle class="trace" cx="176" cy="132" r="49"/><circle class="trace" cx="176" cy="132" r="37"/><circle class="component" cx="176" cy="132" r="13"/><circle class="component-hot" cx="176" cy="132" r="4"/>
-        <path d="M296 186 221 144l-15-7" stroke="#a9c8d0" stroke-width="9" stroke-linecap="round"/><path d="M296 186 221 144l-15-7" stroke="#dcebed" stroke-width="3" stroke-linecap="round"/><path d="M205 137 194 132" stroke="#ea7651" stroke-width="4" stroke-linecap="round"/><circle class="component" cx="296" cy="186" r="14"/><path class="trace" d="M296 172v-11m0 51v-10"/>
-        <path class="leader" d="M143 78 116 55H33m65 83H44m164-1 56-45h77m39 88h34"/><circle class="callout-dot" cx="143" cy="78" r="3"/><circle class="callout-dot" cx="98" cy="138" r="3"/><circle class="callout-dot" cx="208" cy="137" r="3"/><circle class="callout-dot" cx="296" cy="186" r="3"/>
-        <text class="label" x="29" y="50">PLATTER</text><text class="label" x="15" y="132">SPINDLE</text><text class="label" x="282" y="86">ACTUATOR ARM</text><text class="label" x="335" y="183">HEAD</text><text class="label-muted" x="101" y="228">COVER REMOVED · MAGNETIC SURFACE</text>
-      </g>`,
-      floppy: `<g>
-        <path class="device-shell" d="M105 34h177l30 31v151H88V51q0-17 17-17Z"/><path class="device-metal" d="M106 42h174l17 17H106q-8 0-8 8V48q0-6 8-6Z"/><circle class="component-light" cx="194" cy="137" r="65"/><circle class="trace" cx="194" cy="137" r="52"/><circle class="trace" cx="194" cy="137" r="39"/><circle class="component" cx="194" cy="137" r="13"/><circle class="component-hot" cx="194" cy="137" r="3"/>
-        <path d="M96 54h210v15H96z" fill="#b3c9ce" fill-opacity=".5" stroke="#d2e0e3"/><path d="M276 70v19h20V70" fill="#152936" stroke="#75d2dd"/><path class="component" d="M257 102h35v26h-35z"/><path class="trace" d="M250 115h-26m70-14v-18"/>
-        <path class="leader" d="M111 62 76 51H28m80 31H42m168 24 40-42h75"/><circle class="callout-dot" cx="111" cy="62" r="3"/><circle class="callout-dot" cx="108" cy="82" r="3"/><circle class="callout-dot" cx="250" cy="104" r="3"/>
-        <text class="label" x="24" y="46">SHUTTER</text><text class="label" x="28" y="76">MAGNETIC DISK</text><text class="label" x="285" y="49">READ / WRITE HEAD</text><text class="label-muted" x="124" y="229">FLEXIBLE DISK INSIDE RIGID CASING</text>
-      </g>`,
-      ssd: `<g>
-        <path class="device-shell" d="M72 58h246q13 0 13 13v118q0 13-13 13H72q-13 0-13-13V71q0-13 13-13Z"/><path class="device-metal" d="M74 65h242v14H74z"/><rect class="component-light" x="88" y="94" width="212" height="84" rx="3"/><rect class="component" x="106" y="112" width="57" height="42" rx="2"/><rect class="component" x="176" y="102" width="46" height="29" rx="2"/><rect class="component" x="229" y="102" width="48" height="29" rx="2"/><rect class="component" x="176" y="142" width="46" height="28" rx="2"/><rect class="component" x="229" y="142" width="48" height="28" rx="2"/><text class="label-muted" x="117" y="136">CTRL</text><text class="label-muted" x="185" y="120">NAND</text><text class="label-muted" x="238" y="120">NAND</text><text class="label-muted" x="185" y="159">NAND</text><text class="label-muted" x="238" y="159">NAND</text>
-        <path class="trace" d="M163 132h13m46-15h7m-53 39h53M96 178v9h194v-9"/><path class="leader" d="M132 108 104 70H29m90 66-44 35H28m175-69 31-37h78m-8 97 54 26h29"/><circle class="callout-dot" cx="132" cy="108" r="3"/><circle class="callout-dot" cx="119" cy="136" r="3"/><circle class="callout-dot" cx="203" cy="102" r="3"/><circle class="callout-dot" cx="275" cy="160" r="3"/>
-        <text class="label" x="26" y="65">CONTROLLER</text><text class="label" x="25" y="181">PCB</text><text class="label" x="307" y="64">NAND FLASH</text><text class="label" x="346" y="210">SATA / NVMe</text><text class="label-muted" x="115" y="225">LOGIC BOARD · NO MOVING PARTS</text>
-      </g>`,
-      usb: `<g>
-        <path class="device-shell" d="M66 105 239 54l63 22-175 54-61-25Z"/><path class="device-shell" d="m66 105 61 25v66l-61-25v-66Z"/><path class="device-shell" d="m127 130 175-54v65l-175 55v-66Z"/><path class="device-metal" d="m239 54 47-14 60 22-44 14-63-22Z"/><path class="device-metal" d="m346 62 27 10v31l-27-8V62Z"/><path d="m352 67 15 5v5l-15-5v-5m0 10 15 5v5l-15-5v-5m0 10 15 5v5l-15-5v-5" fill="#e6b94b"/>
-        <path class="component" d="m151 139 47-15 35 13-47 15-35-13Z"/><path class="component-light" d="m214 120 40-12 22 8-40 13-22-9Z"/><path class="trace" d="m140 149 12-4m39 13 25 10m28-63 18 5m-86 47v19"/>
-        <path class="leader" d="m96 108-41-25H20m149 28 17-51h73m48 54 33 32h38"/><circle class="callout-dot" cx="96" cy="108" r="3"/><circle class="callout-dot" cx="169" cy="111" r="3"/><circle class="callout-dot" cx="302" cy="134" r="3"/>
-        <text class="label" x="18" y="77">USB SHELL</text><text class="label" x="256" y="54">NAND + CTRL</text><text class="label" x="324" y="151">USB CONTACTS</text><text class="label-muted" x="93" y="229">USB FLASH DRIVE · CUTAWAY VIEW</text>
-      </g>`,
-      card: `<g>
-        <path class="device-shell" d="M102 39h150l43 43v126H102q-14 0-14-14V53q0-14 14-14Z"/><path class="device-metal" d="M252 39v32q0 11 11 11h32"/><path class="component-light" d="M118 91h152v79H118z"/><rect class="component" x="135" y="108" width="50" height="43" rx="2"/><rect class="component" x="199" y="105" width="50" height="26" rx="2"/><rect class="component" x="199" y="139" width="50" height="25" rx="2"/><text class="label-muted" x="145" y="132">CTRL</text><text class="label-muted" x="206" y="122">NAND</text><text class="label-muted" x="206" y="156">NAND</text><path class="trace" d="M117 174h144m-138 6h138m-138 6h138m-138 6h138"/>
-        <path class="leader" d="M147 110 117 67H37m100 44-49-6H27m92 58-47 45H25m133-24 50 25h104"/><circle class="callout-dot" cx="147" cy="110" r="3"/><circle class="callout-dot" cx="137" cy="111" r="3"/><circle class="callout-dot" cx="119" cy="163" r="3"/><circle class="callout-dot" cx="256" cy="187" r="3"/>
-        <text class="label" x="32" y="61">CARD SHELL</text><text class="label" x="20" y="101">CONTROLLER</text><text class="label" x="18" y="219">CONTACTS</text><text class="label" x="285" y="216">NAND</text><text class="label-muted" x="127" y="227">SD / microSD · NAND + CONTROLLER</text>
-      </g>`,
-      storage: `<g>
-        <path class="device-shell" d="M82 61h219l28 18v126H82z"/><path class="device-metal" d="M82 61h219l28 18H109L82 61Z"/><path class="component-light" d="m109 79 220 0v112H109z"/><path d="m82 61 27 18v112l-27 14V61Z" fill="#173442" stroke="#75d2dd"/>
-        <rect class="component" x="130" y="93" width="40" height="24" rx="2"/><rect class="component" x="181" y="93" width="40" height="24" rx="2"/><rect class="component" x="232" y="93" width="40" height="24" rx="2"/><rect class="component-light" x="130" y="131" width="142" height="41" rx="2"/><path class="trace" d="M147 117v14m54-14v14m51-14v14M117 185h211"/><circle class="component-hot" cx="300" cy="90" r="3"/>
-        <path class="leader" d="M149 94 130 56H35m49 53-43 31H20m124 15-14 40H40m123-73 17-56h91m-11 59 67 54h41"/><circle class="callout-dot" cx="149" cy="94" r="3"/><circle class="callout-dot" cx="84" cy="109" r="3"/><circle class="callout-dot" cx="130" cy="159" r="3"/><circle class="callout-dot" cx="260" cy="126" r="3"/>
-        <text class="label" x="32" y="50">RACK SERVER</text><text class="label" x="15" y="142">POWER / I/O</text><text class="label" x="28" y="199">STORAGE POOL</text><text class="label" x="246" y="52">CPU / RAM</text><text class="label" x="332" y="184">DRIVE BAYS</text><text class="label-muted" x="135" y="222">SERVER + CONTROLLER + STORAGE MEDIA</text>
-      </g>`,
-      nas: `<g>
-        <path class="device-shell" d="M82 75h220l20 15v105H82z"/><path class="device-metal" d="M82 75h220l20 15H105L82 75Z"/><path d="M82 75v120l23-15V90L82 75Z" fill="#183543" stroke="#75d2dd"/><rect class="component-light" x="120" y="99" width="43" height="66" rx="2"/><rect class="component-light" x="171" y="99" width="43" height="66" rx="2"/><rect class="component-light" x="222" y="99" width="43" height="66" rx="2"/><rect class="component-light" x="273" y="99" width="44" height="66" rx="2"/><path class="component" d="M126 108h31v41h-31zM177 108h31v41h-31zM228 108h31v41h-31zM279 108h32v41h-32z"/><circle class="component-hot" cx="139" cy="157" r="2"/><circle class="component-hot" cx="190" cy="157" r="2"/><path class="trace" d="M122 177h178M293 181v9m-8-9v9m-8-9v9"/>
-        <path class="leader" d="M142 107 126 62H37m92 47-52-5H27m100 52-23 35H38m153-57 32-57h81m-19 58 66 53h33"/><circle class="callout-dot" cx="142" cy="107" r="3"/><circle class="callout-dot" cx="129" cy="109" r="3"/><circle class="callout-dot" cx="104" cy="161" r="3"/><circle class="callout-dot" cx="273" cy="137" r="3"/>
-        <text class="label" x="31" y="56">NAS ENCLOSURE</text><text class="label" x="22" y="103">SYSTEM BOARD</text><text class="label" x="33" y="207">ETHERNET</text><text class="label" x="265" y="55">FILE SERVICE</text><text class="label" x="333" y="185">HDD / SSD</text><text class="label-muted" x="128" y="224">NETWORK FILE SERVER · MEDIA INSIDE</text>
-      </g>`,
-      cloud: `<g>
-        <path class="component-light" d="M149 57c2-19 18-32 37-32 16 0 29 9 35 23 6-4 13-6 20-6 19 0 34 14 36 32 18 1 31 13 31 29 0 17-14 30-33 30H142c-20 0-34-12-34-29 0-16 13-28 31-30 1-7 4-13 10-17Z"/><text class="label" x="171" y="91">CLOUD API</text><path class="trace" d="M220 134v31m-98-1h195M122 164v12m65-12v12m66-12v12"/>
-        <path class="device-shell" d="M82 180h77v46H82zM174 180h77v46h-77zM266 180h58v46h-58z"/><path class="device-metal" d="M90 188h61v12H90zM182 188h61v12h-61zM274 188h42v12h-42z"/><path class="component" d="M90 205h61v13H90zM182 205h61v13h-61zM274 205h42v13h-42z"/><circle class="component-hot" cx="143" cy="212" r="2"/><circle class="component-hot" cx="235" cy="212" r="2"/><circle class="component-hot" cx="307" cy="212" r="2"/>
-        <path class="leader" d="M142 72 99 52H36m147 30 1-42h76m79 47 38-20h32m-238 63-32 23H37"/><circle class="callout-dot" cx="142" cy="72" r="3"/><circle class="callout-dot" cx="183" cy="82" r="3"/><circle class="callout-dot" cx="323" cy="87" r="3"/><circle class="callout-dot" cx="138" cy="150" r="3"/>
-        <text class="label" x="31" y="46">REMOTE SERVICE</text><text class="label" x="259" y="36">AUTH + NETWORK</text><text class="label" x="351" y="83">REPLICATION</text><text class="label" x="27" y="148">DATA CENTER</text><text class="label-muted" x="104" y="243">NO SINGLE “CLOUD DEVICE” · DISTRIBUTED MEDIA</text>
-      </g>`
-    };
-
-    function deviceSvg(item) {
-      return `<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHTML(item.title)} ${escapeHTML(item.english)} 的透視構造示意"><title>${escapeHTML(item.title)}：透視剖面與主要元件</title>${deviceDrawings[item.id]}</svg>`;
-    }
-
-    const protocols = [
-      {id:'smb',label:'SMB / Samba',name:'SMB 與 Samba',category:'網路檔案協定 · 常見於 Windows 與跨平台檔案共享',layer:'應用層檔案服務',how:'用戶端協商 SMB 方言、建立工作階段，再對共享目錄進行開檔、讀寫、鎖定與權限檢查。Samba 是 Unix/Linux 上的 SMB 實作與服務套件。',sequence:['用戶端找到伺服器與共享名稱（例如 team）。','協商版本、驗證身分並連線到共享資源。','將開檔、讀取、寫入等操作轉成 SMB 訊息往返。'],use:'跨平台共享資料夾、Windows 檔案伺服器、NAS。',caveat:'SMB 是協定家族；CIFS 通常指早期 SMB 方言，不代表所有現代 SMB。跨不可信網路應使用適當的傳輸保護與權限設定。'},
-      {id:'cifs',label:'CIFS',name:'CIFS',category:'早期 SMB 方言 · 通用網路檔案系統',layer:'應用層檔案服務',how:'CIFS 一般指 SMB 的一種早期方言，設計目標是以網路存取遠端檔案、資料夾與印表機。如今日常說「CIFS」常是沿用舊名稱，需確認實際連線協商到哪個 SMB 版本。',sequence:['建立連線與工作階段。','驗證使用者並連到共享資源。','以檔案存取訊息讀寫遠端資料。'],use:'舊系統、舊設備或泛稱 SMB 網路磁碟。',caveat:'不要把 CIFS 當成 SMB 3.x 的同義字；精確診斷時看雙方協商的 SMB dialect。'},
-      {id:'nfs',label:'NFS',name:'NFS',category:'網路檔案系統 · Unix / Linux 生態常用',layer:'應用層檔案服務',how:'用戶端把遠端匯出目錄掛載到本地目錄樹，對檔案與目錄的操作以 NFS 請求傳到伺服器。版本會影響狀態管理、鎖定、身分映射與傳輸選項。',sequence:['伺服器匯出路徑並設定用戶端存取政策。','用戶端掛載匯出目錄，取得可操作的檔案控制代碼。','讀寫請求到伺服器，回應包含資料或狀態。'],use:'Unix/Linux 主機間共享目錄、虛擬化與容器工作負載。',caveat:'確認版本、網路傳輸、身分映射與防火牆設定；NFS 掛載成功不代表所有用戶端看到的權限語意都相同。'},
-      {id:'ftp',label:'FTP / FTPS / SFTP',name:'FTP 家族與相似名稱',category:'檔案傳輸協定 · 三種方式並非同一個協定',layer:'應用層傳輸',how:'FTP 使用控制連線協調操作，檔案資料另走資料連線。FTPS 是在 FTP 上加 TLS。SFTP 則是經由 SSH 的檔案傳輸子系統，與 FTP 無關。',sequence:['FTP：登入後使用命令列舉、取檔或送檔。','FTPS：FTP 控制與資料連線協商 TLS 保護。','SFTP：透過 SSH 通道進行檔案操作與資料傳輸。'],use:'FTP / FTPS：既有傳輸整合；SFTP：以 SSH 管理檔案傳輸。',caveat:'傳統 FTP 不加密。FTPS 有 explicit / implicit 部署差異；SFTP 依賴 SSH 帳號、金鑰與子系統設定。',pair:[['FTP','未加密的 FTP；控制與資料通道分開。'],['FTPS / SFTP','FTPS = FTP + TLS；SFTP = SSH File Transfer Protocol。']]},
-      {id:'webdav',label:'WebDAV',name:'WebDAV',category:'HTTP 擴充 · 讓網頁伺服器支援遠端編寫與資源管理',layer:'HTTP 應用層',how:'WebDAV 在 HTTP 基礎上增加資源屬性、集合（類似資料夾）、鎖定與編寫方法。用戶端可把伺服器資源以遠端檔案方式管理。',sequence:['用戶端透過 HTTP 方法查詢資源與屬性。','使用 PROPFIND、LOCK、PUT 等方法操作集合與內容。','伺服器回覆 HTTP 狀態碼與資源資料。'],use:'協作文件服務、相容用戶端的遠端檔案目錄。',caveat:'WebDAV 是擴充 HTTP 的檔案協作協定，不等於所有 HTTP 檔案下載端點；仍需 HTTPS、授權與正確權限。'},
-      {id:'iscsi',label:'iSCSI',name:'iSCSI',category:'區塊儲存協定 · SCSI 命令透過 TCP/IP 傳送',layer:'區塊 / SCSI over TCP',how:'用戶端 initiator 與儲存端 target 建立 iSCSI session，SCSI 命令與資料被封裝為 iSCSI PDU，在 TCP 連線上傳送。遠端 LUN 對主機看起來像區塊裝置，主機自己管理其上的檔案系統。',sequence:['initiator 連上 target 並登入 session。','送出 SCSI 命令讀寫目標 LUN 的區塊。','主機端檔案系統把區塊組織成檔案與目錄。'],use:'資料中心區塊儲存、虛擬化主機與 SAN。',caveat:'同一個可寫 LUN 不應被多台主機任意同時掛載一般檔案系統；需支援叢集的檔案系統或適當鎖定機制。'}
-    ];
-
-    // Named teaching constants keep the byte math and demo assumptions easy to audit.
-    const BYTES_PER_MIB = 1024 ** 2;
-    const FILE_SIZE_MIB = 2400;
-    const RESUME_CHUNK_COUNT = 4;
-    const LAYER_STAGGER_MS = 55;
-    const SHARED_BOTTLENECK_MBPS = 800;
-    const PARALLEL_PROGRESS_PERCENT = 55;
-
-    function byId(id) {
-      const element = document.getElementById(id);
-      if (!element) throw new Error(`Required page element #${id} was not found.`);
-      return element;
-    }
-    function queryRequired(selector, root = document) {
-      const element = root.querySelector(selector);
-      if (!element) throw new Error(`Required page element "${selector}" was not found.`);
-      return element;
-    }
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
-    }
-
-    const cards = byId('media-cards');
-    const diagram = byId('stack-diagram');
-    const tabs = queryRequired('.protocol-tabs');
-    const panel = byId('protocol-panel');
-    let selectedMedia = 'tape';
-    let selectedProtocol = 'smb';
-    let visualMode = 'cutaway';
-    let mode = 'resume';
-    let tokenValid = true;
-
-    function renderDeviceView() {
-      const illustration = byId('device-illustration');
-      const stack = byId('stack-diagram');
-      byId('visual-pane').dataset.view = visualMode;
-      illustration.hidden = visualMode !== 'cutaway';
-      stack.hidden = visualMode !== 'layers';
-      document.querySelectorAll('[data-view-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.viewMode === visualMode)));
-    }
-
-    function renderCards() {
-      // HTML is assembled from the local catalogue; escape every data-derived value
-      // before insertion so later catalogue edits do not silently widen the trust boundary.
-      cards.innerHTML = media.map(item => `<button class="media-card" type="button" data-media="${escapeHTML(item.id)}" aria-pressed="${item.id === selectedMedia}" aria-label="查看${escapeHTML(item.title)} ${escapeHTML(item.english)}的構造">
-        <div class="media-top"><span class="media-era">${escapeHTML(item.era)}</span><span class="media-symbol" aria-hidden="true">${escapeHTML(item.mark.split(' / ')[0])}</span></div>
-        <div><h3>${escapeHTML(item.title)}<span>${escapeHTML(item.english)}</span></h3><p class="media-summary">${escapeHTML(item.summary)}</p></div><span class="card-arrow" aria-hidden="true">↗</span></button>`).join('');
-      cards.querySelectorAll('[data-media]').forEach(button => button.addEventListener('click', () => selectMedia(button.dataset.media)));
-    }
-    function selectMedia(id) {
-      selectedMedia = id;
-      const item = media.find(entry => entry.id === id);
-      cards.querySelectorAll('[data-media]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.media === id)));
-      byId('device-illustration').innerHTML = deviceSvg(item);
-      byId('media-detail-title').textContent = item.title;
-      byId('media-detail-english').textContent = item.english;
-      byId('media-detail-copy').textContent = item.copy;
-      byId('stack-caption').textContent = `${item.caption} 透視圖為結構示意，非按比例。`;
-      byId('media-facts').innerHTML = `<div><div class="fact-label">寫入方式</div><div class="fact-value">${escapeHTML(item.write)}</div></div><div><div class="fact-label">存取方式</div><div class="fact-value">${escapeHTML(item.access)}</div></div>`;
-      byId('media-note').innerHTML = `<strong>理解重點：</strong> ${escapeHTML(item.note)}`;
-      diagram.innerHTML = item.layers.map((layer, index) => `<div class="stack-layer" style="animation-delay:${index * LAYER_STAGGER_MS}ms"><span>${escapeHTML(layer[0])}</span><small>${escapeHTML(layer[1])}</small></div>`).join('');
-      renderDeviceView();
-    }
-    function renderProtocolTabs() {
-      tabs.innerHTML = protocols.map(p => `<button type="button" class="tab" role="tab" id="tab-${escapeHTML(p.id)}" aria-controls="protocol-panel" aria-selected="${p.id === selectedProtocol}" tabindex="${p.id === selectedProtocol ? '0' : '-1'}" data-protocol="${escapeHTML(p.id)}">${escapeHTML(p.label)}</button>`).join('');
-      tabs.querySelectorAll('[data-protocol]').forEach((button, index, all) => {
-        button.addEventListener('click', () => selectProtocol(button.dataset.protocol));
-        button.addEventListener('keydown', event => {
-          if (!['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
-          event.preventDefault();
-          const current = [...all].indexOf(button);
-          const next = event.key === 'Home' ? 0 : event.key === 'End' ? all.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length;
-          all[next].focus(); all[next].click();
-        });
-      });
-    }
-    function selectProtocol(id) {
-      selectedProtocol = id;
-      const p = protocols.find(item => item.id === id);
-      tabs.querySelectorAll('[data-protocol]').forEach(button => { const active = button.dataset.protocol === id; button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; });
-      panel.setAttribute('aria-labelledby', `tab-${id}`);
-      panel.innerHTML = `<div class="protocol-side"><div class="eyebrow">${escapeHTML(p.layer)}</div><h3>${escapeHTML(p.name)}</h3><div class="category">${escapeHTML(p.category)}</div><span class="layer-label">${escapeHTML(p.layer)}</span></div><div class="protocol-content"><h4>資料如何流動</h4><p>${escapeHTML(p.how)}</p><ul>${p.sequence.map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ul><div class="protocol-pair">${(p.pair || [['常見用途',p.use],['部署提醒',p.caveat]]).map(pair => `<div><strong>${escapeHTML(pair[0])}</strong>${escapeHTML(pair[1])}</div>`).join('')}</div></div>`;
-    }
-    function makeChunk(start, end, index, done, active) {
-      const state = done ? 'done' : active ? 'active' : 'pending';
-      return `<div class="chunk ${state}"><strong>${String(index + 1).padStart(2,'0')} / ${state === 'done' ? '已完成' : state === 'active' ? '下載中' : '待接收'}</strong><span>${start}–${end} MiB</span></div>`;
-    }
-    function renderDownload() {
-      const map = byId('chunk-map');
-      const status = byId('response-status');
-      const note = byId('output-note');
-      const progress = byId('file-progress');
-      const trace = byId('header-trace-code');
-      const total = FILE_SIZE_MIB;
-      if (!tokenValid) {
-        status.textContent = '授權失敗 · 401 / 403'; status.classList.add('is-error');
-        const count = mode === 'parallel' ? Number(byId('parallel-count').value) : RESUME_CHUNK_COUNT;
-        const resumeOffset = Math.round(total * Number(byId('downloaded').value) / 100);
-        const rejectedRange = mode === 'resume'
-          ? `bytes=${resumeOffset * BYTES_PER_MIB}-`
-          : `bytes=0-${Math.round(total / count) * BYTES_PER_MIB - 1}`;
-        map.style.setProperty('--chunks', count);
-        map.innerHTML = Array.from({length:count}, (_,i) => makeChunk(Math.round(total*i/count), Math.round(total*(i+1)/count)-1, i, false, false)).join('');
-        progress.style.width = '0%';
-        trace.innerHTML = `<span class="code-key">GET</span> /archive/film.iso HTTP/1.1\nAuthorization: <span class="code-token">Bearer expired…</span>\n<span class="code-key">Range:</span> ${rejectedRange}\n<span class="code-key">If-Range:</span> "v7-strong-etag"\n\n<span class="code-key">HTTP/1.1 401 Unauthorized</span>`;
-        note.textContent = '授權閘道先拒絕請求；伺服器不會因 Range 正確就略過存取控制。取得有效憑證後再以相同檔案驗證器接續。';
-        return;
-      }
-      status.classList.remove('is-error');
-      if (mode === 'resume') {
-        const percent = Number(byId('downloaded').value);
-        const offset = Math.round(total * percent / 100);
-        const count = RESUME_CHUNK_COUNT;
-        map.style.setProperty('--chunks', count);
-        const completedChunks = Math.floor(percent / (100 / count));
-        map.innerHTML = Array.from({length:count}, (_,i) => makeChunk(Math.round(total*i/count), Math.round(total*(i+1)/count)-1, i, i < completedChunks, i === completedChunks)).join('');
-        status.textContent = '預期回應 · 206';
-        progress.style.width = `${percent}%`;
-        trace.innerHTML = `<span class="code-key">GET</span> /archive/film.iso HTTP/1.1\nAuthorization: <span class="code-token">Bearer eyJ…valid</span>\n<span class="code-key">Range:</span> bytes=${offset * BYTES_PER_MIB}-\n<span class="code-key">If-Range:</span> "v7-strong-etag"\n\n<span class="code-key">HTTP/1.1 206 Partial Content</span>\nContent-Range: bytes ${offset * BYTES_PER_MIB}-${total * BYTES_PER_MIB - 1}/${total * BYTES_PER_MIB}\nETag: "v7-strong-etag"`;
-        note.textContent = `用戶端已有前 ${percent}% 的部分副本，從 byte ${offset * BYTES_PER_MIB} 請求剩餘內容。若 If-Range 的 ETag 不符，伺服器忽略 Range 並回傳完整新版本（200），避免把舊尾段接到新檔案。`;
-        byId('downloaded-value').textContent = `${percent}% · 約 ${offset} MiB`;
-      } else {
-        const count = Number(byId('parallel-count').value);
-        map.style.setProperty('--chunks', count);
-        map.innerHTML = Array.from({length:count}, (_,i) => makeChunk(Math.round(total*i/count), Math.round(total*(i+1)/count)-1, i, i < Math.ceil(count/2), i === Math.ceil(count/2))).join('');
-        status.textContent = `${count} 個 Range · 預期 206`; progress.style.width = `${PARALLEL_PROGRESS_PERCENT}%`;
-        const ranges = Array.from({length:count}, (_,i) => { const start = Math.round(total*i/count) * BYTES_PER_MIB; const end = Math.round(total*(i+1)/count) * BYTES_PER_MIB - 1; return `// stream ${i+1}: bytes=${start}-${end}`; }).join('\n');
-        trace.innerHTML = `<span class="code-key">GET</span> /archive/film.iso HTTP/1.1\nAuthorization: <span class="code-token">Bearer eyJ…valid</span>\n<span class="code-key">If-Range:</span> "v7-strong-etag"\n<span class="code-key">Range:</span> 多個獨立請求，以下為區段分配：\n${ranges}\n\n<span class="code-key">HTTP/1.1 206 Partial Content</span>\nContent-Range: 每個回應各自標明區間\nETag: "v7-strong-etag"（需一致）`;
-        note.textContent = `用戶端對同一個 representation 發出 ${count} 個區段請求，再依 byte offset 組回完整檔案。各段都應驗證為同一 ETag；多數用戶端會用多條獨立 HTTP 請求，而非單一 Range 標頭。`;
-      }
-    }
-    renderCards(); selectMedia(selectedMedia); renderProtocolTabs(); selectProtocol(selectedProtocol);
-    document.querySelectorAll('[data-view-mode]').forEach(button => button.addEventListener('click', () => { visualMode = button.dataset.viewMode; renderDeviceView(); }));
-    document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
-      mode = button.dataset.mode;
-      document.querySelectorAll('[data-mode]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-      byId('resume-group').hidden = mode !== 'resume';
-      byId('parallel-group').hidden = mode !== 'parallel'; renderDownload();
-    }));
-    byId('downloaded').addEventListener('input', renderDownload);
-    byId('parallel-count').addEventListener('change', renderDownload);
-    byId('token-switch').addEventListener('click', event => { tokenValid = !tokenValid; event.currentTarget.setAttribute('aria-pressed', String(tokenValid)); byId('token-status').textContent = tokenValid ? 'VALID' : 'EXPIRED'; renderDownload(); });
-    byId('streams').addEventListener('change', event => {
-      const n = Number(event.target.value); const each = Math.round(SHARED_BOTTLENECK_MBPS / n); byId('share-value').textContent = `約 ${each} Mb/s / 流`; byId('meter-fill').style.width = `${100 / n}%`;
-    });
-    byId('backup-checklist').addEventListener('change', () => {
-      const all = [...document.querySelectorAll('#backup-checklist input')]; const checked = all.filter(input => input.checked).length;
-      byId('check-count').textContent = `${checked} / ${all.length} 已確認`;
-      byId('check-label').textContent = checked === all.length ? '檢查完成' : '完成度';
-    });
-    const menu = queryRequired('.menu-toggle'); const nav = byId('site-nav');
-    menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單'); nav.classList.toggle('is-open', open); });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label','開啟導覽選單'); }));
-    renderDownload();
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), {threshold:.12});
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    } else { document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible')); }
-  </script>
+  <footer class="site-footer"><div class="footer-inner"><span>資料的去處 — 儲存媒介互動圖譜</span><span>從寫入、傳輸到保存的互動圖譜</span><a href="#top">回到頂端</a></div></footer>
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

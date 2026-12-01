@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+  --paper: #f3f6f7;
+  --paper-deep: #e7eef1;
+  --surface: #fbfcfc;
+  --ink: #152936;
+  --ink-soft: #244352;
+  --muted: #5b707b;
+  --line: #c8d5db;
+  --control-border: #748991;
+  --blue: #1b6483;
+  --blue-deep: #123f57;
+  --cyan: #75d2dd;
+  --signal: #ea7651;
+  --signal-ink: #99472e;
+  --gold: #e6b94b;
+  --good: #397a66;
+  --on-dark: #f5fafb;
+  --on-dark-muted: #b1c7ce;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-24: 96px;
+  /* OS-provided CJK UI fonts keep the page self-contained; mono is reserved for technical data. */
+  --sans: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --content-max: 1200px;
+  --motion-fast: 180ms;
+  --motion-base: 280ms;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23152936' stroke-width='1.7'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+}
+

@@ -1,0 +1,12 @@
+{
+  "name": "storage-media-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A self-contained Traditional Chinese learning atlas for storage media and protocols.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test",
+    "validate": "npm run check && npm test"
+  }
+}
