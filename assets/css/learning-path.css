@@ -1,0 +1,41 @@
+.learning-route { padding: var(--space-16) var(--space-6); background: var(--paper-deep); }
+.route-inner { width: min(var(--content-max), 100%); margin: auto; }
+.route-heading { display: grid; grid-template-columns: 1.05fr .95fr; align-items: end; gap: clamp(30px, 7vw, 90px); margin-bottom: var(--space-8); }
+.route-heading .section-index { margin: 0; font: 11px var(--mono); letter-spacing: .08em; }
+.route-heading h2 { max-width: 650px; margin-top: 10px; font-size: clamp(31px, 4vw, 49px); }
+.route-intro { max-width: 540px; margin: 0 0 3px auto; color: var(--muted); }
+.route-intro p { margin: 0 0 12px; }
+.route-intro a, .route-capstone > a { color: var(--blue); font-size: 13px; font-weight: 700; text-decoration-color: rgba(27,100,131,.38); text-underline-offset: 4px; }
+.route-intro a:hover, .route-capstone > a:hover { color: var(--signal-ink); text-decoration-color: currentColor; }
+.route-intro a span, .route-capstone > a span { margin-left: 3px; }
+.route-arrow { width: 14px; height: 14px; margin-left: 3px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; }
+.route-stops { margin: 0; padding: 0; border-top: 1px solid var(--control-border); list-style: none; }
+.route-stop { display: grid; grid-template-columns: 160px minmax(0, 1fr) 220px; gap: 28px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.route-level { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 2px solid var(--signal); }
+.route-level span { color: var(--ink); font-size: 16px; font-weight: 700; }
+.route-level small { color: var(--muted); font-size: 12px; }
+.route-copy h3 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+.route-copy p { max-width: 690px; margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+.route-link { display: inline-flex; justify-content: space-between; align-items: center; gap: 14px; color: var(--blue); font-size: 13px; font-weight: 700; text-decoration-color: rgba(27,100,131,.35); text-underline-offset: 4px; }
+.route-link:hover { color: var(--signal-ink); text-decoration-color: currentColor; }
+.route-capstone { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: var(--space-6); padding: var(--space-6) var(--space-8); border-left: 3px solid var(--signal); background: var(--surface); }
+.capstone-label { color: var(--signal-ink); font: 11px var(--mono); letter-spacing: .08em; }
+.route-capstone h3 { margin: 5px 0 3px; font-size: 18px; }
+.route-capstone p { max-width: 730px; margin: 0; color: var(--muted); font-size: 13px; }
+.route-capstone > a { flex: 0 0 auto; }
+
+@media (max-width: 900px) {
+  .route-heading { grid-template-columns: 1fr; gap: 14px; }
+  .route-intro { margin: 0; }
+  .route-stop { grid-template-columns: 135px minmax(0, 1fr); gap: 12px 22px; }
+  .route-link { grid-column: 2; }
+}
+
+@media (max-width: 680px) {
+  .learning-route { padding: var(--space-12) var(--space-4); }
+  .route-heading { margin-bottom: var(--space-6); }
+  .route-stop { grid-template-columns: 1fr; gap: 8px; padding: 17px 0; }
+  .route-level { flex-direction: row; align-items: baseline; gap: 9px; }
+  .route-link { grid-column: auto; justify-content: flex-start; }
+  .route-capstone { align-items: flex-start; flex-direction: column; gap: 13px; padding: var(--space-5); }
+}

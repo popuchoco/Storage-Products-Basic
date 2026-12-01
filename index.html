@@ -5,12 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#152936">
-  <meta name="description" content="從磁帶到雲端，互動拆解儲存媒介如何寫入、網路協定如何交換資料，以及備份如何留下退路。">
+  <meta name="description" content="從儲存媒介入門，循序理解硬體構造、網路協定、資料傳輸與 3–2–1 備份，透過互動示意一路走到可規劃、可驗證的還原方案。">
   <title>資料的去處 — 儲存媒介互動圖譜</title>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/learning-path.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -21,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="nav-links" id="site-nav" aria-label="主要導覽">
-        <a href="#media">媒介演進</a><a href="#protocols">儲存協定</a><a href="#flow">資料流</a><a href="#range">接續與並行</a><a href="glossary.html">專業名詞表</a><a class="nav-action" href="#backup">3–2–1 備份</a>
+        <a href="#path">學習路線</a><a href="#media">媒介演進</a><a href="#protocols">儲存協定</a><a href="#flow">資料流</a><a href="#range">接續與並行</a><a href="glossary.html">專業名詞表</a><a class="nav-action" href="#backup">3–2–1 備份</a>
       </nav>
     </div>
   </header>
@@ -32,7 +33,7 @@
           <p class="eyebrow">儲存媒介互動圖譜</p>
           <h1 id="hero-title">資料，<br>住在哪裡？</h1>
           <p class="hero-lede">從磁帶上的磁性排列，到雲端服務的資料中心。看懂資料如何被寫進媒介、如何穿過網路，也看懂一份備份該如何留下退路。</p>
-          <div class="hero-actions"><a class="button button-primary" href="#media">從媒介開始</a><a class="button button-quiet" href="#range">直接看接續下載</a></div>
+          <div class="hero-actions"><a class="button button-primary" href="#path">依學習路線開始</a><a class="button button-quiet" href="#range">直接看接續下載</a></div>
           <div class="hero-meta"><div><strong>9</strong>種媒介與儲存形態</div><div><strong>6</strong>類常見儲存協定</div><div><strong>1</strong>份備份檢查清單</div></div>
         </div>
         <div class="hero-art" aria-label="資料從裝置控制器進入儲存層的示意圖" role="img">
@@ -55,6 +56,41 @@
           </svg>
           <div class="hero-note"><strong>寫入路徑</strong>應用程式、控制器，再到可持久化的位元</div>
         </div>
+      </div>
+    </section>
+
+    <section class="learning-route" id="path" aria-labelledby="route-title">
+      <div class="route-inner">
+        <div class="route-heading">
+          <div><p class="section-index">學習路線 / FROM FIRST BYTE TO RESTORE TEST</p><h2 id="route-title">從辨認媒介，<br>到設計可還原的資料路徑。</h2></div>
+          <div class="route-intro"><p>第一次接觸儲存也能循序前進。每一站先建立一個可用的心智模型，再用互動圖譜驗證；可依建議順序，也能按需要跳讀。</p><a href="glossary.html">遇到縮寫？開啟專業名詞表 <svg class="route-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
+        </div>
+        <ol class="route-stops">
+          <li class="route-stop">
+            <div class="route-level"><span>入門</span><small>先辨認儲存層</small></div>
+            <div class="route-copy"><h3>資料實際住在哪裡？</h3><p>從磁帶、磁碟與 Flash 看到位元如何寫入，再分清媒介、裝置、NAS、伺服器和雲端服務的差別。</p></div>
+            <a class="route-link" href="#media">檢視九種媒介 <svg class="route-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+          </li>
+          <li class="route-stop">
+            <div class="route-level"><span>基礎</span><small>理解資料如何交接</small></div>
+            <div class="route-copy"><h3>資料怎麼被共享與讀取？</h3><p>辨別檔案與區塊存取，沿著使用者端、協定、網路、儲存服務與媒介，追蹤一次讀寫的來回。</p></div>
+            <a class="route-link" href="#protocols">看懂協定與資料流 <svg class="route-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+          </li>
+          <li class="route-stop">
+            <div class="route-level"><span>進階</span><small>分析傳輸行為</small></div>
+            <div class="route-copy"><h3>下載為什麼會中斷或變慢？</h3><p>比較網路競用與壅塞，再拆解 Range、ETag、Token、接續下載和並行下載各自負責什麼。</p></div>
+            <a class="route-link" href="#range">操作下載實驗室 <svg class="route-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+          </li>
+          <li class="route-stop">
+            <div class="route-level"><span>精通</span><small>建立可驗證的方案</small></div>
+            <div class="route-copy"><h3>故障後，資料真的回得來嗎？</h3><p>把媒介、異地副本、故障域和還原演練放在同一張圖上；用 3–2–1 清單確認備份能被實際還原。</p></div>
+            <a class="route-link" href="#backup">完成備份檢核 <svg class="route-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+          </li>
+        </ol>
+        <aside class="route-capstone" aria-labelledby="capstone-title">
+          <div><span class="capstone-label">整合練習 / 無唯一答案</span><h3 id="capstone-title">替一份重要檔案設計完整的保存路徑</h3><p>選擇媒介與共享方式，說明瓶頸與接續策略，安排異地副本，最後寫下一個還原測試步驟。</p></div>
+          <a href="#backup">從 3–2–1 備份開始 <svg class="route-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </aside>
       </div>
     </section>
 

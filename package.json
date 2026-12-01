@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A self-contained Traditional Chinese learning atlas for storage media and protocols.",
+  "description": "互動式繁體中文儲存學習圖譜：從媒介與協定入門，循序進階至資料傳輸、備份規劃與還原驗證。",
   "scripts": {
     "check": "node scripts/check.mjs",
     "test": "node --test",
