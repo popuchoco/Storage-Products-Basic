@@ -21,7 +21,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="nav-links" id="site-nav" aria-label="主要導覽">
-        <a href="#media">媒介演進</a><a href="#protocols">儲存協定</a><a href="#flow">資料流</a><a href="#range">接續與並行</a><a class="nav-action" href="#backup">3–2–1 備份</a>
+        <a href="#media">媒介演進</a><a href="#protocols">儲存協定</a><a href="#flow">資料流</a><a href="#range">接續與並行</a><a href="glossary.html">專業名詞表</a><a class="nav-action" href="#backup">3–2–1 備份</a>
       </nav>
     </div>
   </header>
@@ -60,7 +60,7 @@
 
     <section class="section" id="media" aria-labelledby="media-title">
       <div class="section-inner">
-        <div class="section-heading reveal"><div><div class="section-index">媒介的演進</div><h2 id="media-title">同一份資料，<br>九種住法。</h2></div><p>按下媒介卡片，拆開它的寫入路徑與內部層次。磁帶、硬碟與 SSD 直接保存位元；NAS、儲存伺服器與雲端則是把媒介、控制器與網路服務組合起來。</p></div>
+        <div class="section-heading reveal"><div><div class="section-index">媒介的演進</div><h2 id="media-title">同一份資料，<br>九種住法。</h2></div><p>按下媒介卡片，拆開它的寫入路徑與內部層次。磁帶、硬碟與 SSD 直接儲存位元；NAS、儲存伺服器與雲端則是把媒介、控制器與網路服務組合起來。</p></div>
         <div class="timeline reveal" id="media-cards" aria-label="選擇一種儲存媒介"></div>
         <div class="media-explorer reveal">
           <p class="visually-hidden" id="media-status" role="status" aria-live="polite"></p>
@@ -72,7 +72,7 @@
 
     <section class="section section-dark" id="protocols" aria-labelledby="protocol-title">
       <div class="section-inner">
-        <div class="section-heading reveal"><div><div class="section-index">協定如何交談</div><h2 id="protocol-title">不是每個「磁碟」<br>都在傳檔案。</h2></div><p>檔案協定讓用戶端以檔名、資料夾與權限操作遠端檔案；區塊協定則把遠端容量呈現成磁碟區塊。選協定時，先確認你要共享的是「檔案」還是「區塊」。</p></div>
+        <div class="section-heading reveal"><div><div class="section-index">協定如何交談</div><h2 id="protocol-title">不是每個「磁碟」<br>都在傳檔案。</h2></div><p>檔案協定讓使用者端以檔名、資料夾與權限操作遠端檔案；區塊協定則把遠端容量呈現成磁碟區塊。選協定時，先確認你要共享的是「檔案」還是「區塊」。</p></div>
         <div class="protocol-tabs reveal" role="tablist" aria-label="選擇儲存協定"></div>
         <article class="protocol-panel reveal" id="protocol-panel" role="tabpanel" aria-live="polite"></article>
         <p class="protocol-footnote reveal">小提醒：Samba 是跨平台的 SMB/CIFS 實作，不是 SMB 的另一個版本；CIFS 通常指 SMB 的早期方言。SFTP 是 SSH File Transfer Protocol，名稱相似，但不是 FTP 加密版。</p>
@@ -84,8 +84,8 @@
         <div class="section-heading reveal"><div><div class="section-index">資料傳輸路徑</div><h2 id="flow-title">一次讀取，<br>經過幾個接力點？</h2></div><p>應用程式提出讀取請求；作業系統與協定堆疊把它封裝，網路設備逐跳轉送，伺服器解讀請求、從媒介取出位元，再把回應送回來。</p></div>
         <div class="flow-grid">
           <article class="flow-card reveal"><h3>從檔案到網路封包</h3><p>以下用 NAS 分享資料夾為例。實際的快取、加密、封包切分與重傳會依協定與作業系統而異。</p>
-            <div class="flow-visual" role="img" aria-label="用戶端經由交換器與網路抵達 NAS 的資料路徑">
-              <div class="node"><span class="node-icon">App</span><strong>用戶端</strong><small>檔案請求</small></div><div class="path"><span class="path-label">SMB / NFS / HTTPS</span><div class="path-line"></div><span class="flow-packet" aria-hidden="true"></span></div><div class="node"><span class="node-icon">NAS</span><strong>儲存端</strong><small>媒介 + 檔案系統</small></div>
+            <div class="flow-visual" role="img" aria-label="使用者端經由交換器與網路抵達 NAS 的資料路徑">
+              <div class="node"><span class="node-icon">App</span><strong>使用者端</strong><small>檔案請求</small></div><div class="path"><span class="path-label">SMB / NFS / HTTPS</span><div class="path-line"></div><span class="flow-packet" aria-hidden="true"></span></div><div class="node"><span class="node-icon">NAS</span><strong>儲存端</strong><small>媒介 + 檔案系統</small></div>
             </div>
             <div class="flow-steps"><div class="flow-step"><strong>提出操作</strong>開檔、讀取或寫入</div><div class="flow-step"><strong>封裝與路由</strong>協定 → TCP/IP / 網路</div><div class="flow-step"><strong>服務端取資料</strong>權限、快取、媒介 I/O</div><div class="flow-step"><strong>回應與校驗</strong>傳回資料、錯誤或狀態</div></div>
           </article>
@@ -105,7 +105,7 @@
 
     <section class="section transfer-section" id="range" aria-labelledby="range-title">
       <div class="section-inner">
-        <div class="section-heading reveal"><div><div class="section-index">Range 與 Token</div><h2 id="range-title">下載中斷，<br>從位元組接回。</h2></div><p>HTTP Range 讓用戶端請求表徵資料的一段位元組。搭配 ETag 驗證，可判斷遠端檔案是否仍是同一版本；Token 則負責通過存取驗證，兩者分工不同。</p></div>
+        <div class="section-heading reveal"><div><div class="section-index">Range 與 Token</div><h2 id="range-title">下載中斷，<br>從位元組接回。</h2></div><p>HTTP Range 讓使用者端請求表徵資料的一段位元組。搭配 ETag 驗證，可判斷遠端檔案是否仍是同一版本；Token 則用來驗證存取權限，兩者分工不同。</p></div>
         <div class="download-demo reveal">
           <div class="download-controls">
             <h3>下載請求實驗室</h3><p>調整參數，看請求標頭、分段與伺服器回應如何變化。這是互動示意，不會真的連線或下載檔案。</p>
@@ -159,7 +159,7 @@
       <li><a href="https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf" target="_blank" rel="noreferrer">CISA：Data Backup Options <span>3–2–1</span></a></li>
     </ul></div></section>
   </main>
-  <footer class="site-footer"><div class="footer-inner"><span>資料的去處 — 儲存媒介互動圖譜</span><span>從寫入、傳輸到保存的互動圖譜</span><a href="#top">回到頂端</a></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><span>資料的去處 — 儲存媒介互動圖譜</span><span>從寫入、傳輸到備份的互動圖譜</span><a href="glossary.html">專業名詞表</a><a href="#top">回到頂端</a></div></footer>
   <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

@@ -82,7 +82,7 @@ Authorization: <span class="code-token">Bearer eyJ…valid</span>
 <span class="code-key">HTTP/1.1 206 Partial Content</span>
 Content-Range: bytes ${range.startByte}-${range.endByte}/${range.totalBytes}
 ETag: "v7-strong-etag"`;
-    outputNote.textContent = `用戶端已有前 ${percent}% 的部分副本，從 byte ${range.startByte} 請求剩餘內容。若 If-Range 的 ETag 不符，伺服器忽略 Range 並回傳完整新版本（200），避免把舊尾段接到新檔案。`;
+    outputNote.textContent = `使用者端已有前 ${percent}% 的部分副本，從 byte ${range.startByte} 請求剩餘內容。若 If-Range 的 ETag 不符，伺服器忽略 Range 並回傳完整新版本（200），避免把舊尾段接到新檔案。`;
     byId('downloaded-value').textContent = `${percent}%（約 ${range.offsetMiB} MiB）`;
   }
 
@@ -106,7 +106,7 @@ ${escapeHTML(requestRanges)}
 <span class="code-key">HTTP/1.1 206 Partial Content</span>
 Content-Range: 每個回應各自標明區間
 ETag: "v7-strong-etag"（各區段需一致）`;
-    outputNote.textContent = `用戶端對同一個 representation 發出 ${count} 個區段請求，再依 byte offset 組回完整檔案。各段都應驗證為同一 ETag；多數用戶端會用多條獨立 HTTP 請求，而非單一 Range 標頭。`;
+    outputNote.textContent = `使用者端對同一個 representation 發出 ${count} 個區段請求，再依 byte offset 組回完整檔案。各段都應驗證為同一 ETag；多數使用者端會用多條獨立 HTTP 請求，而非單一 Range 標頭。`;
   }
 
   function render() {

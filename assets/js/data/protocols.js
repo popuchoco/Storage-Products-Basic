@@ -5,9 +5,9 @@ export const protocols = [
     "name": "SMB 與 Samba",
     "category": "網路檔案協定，常見於 Windows 與跨平台檔案共享",
     "layer": "應用層檔案服務",
-    "how": "用戶端協商 SMB 方言、建立工作階段，再對共享目錄進行開檔、讀寫、鎖定與權限檢查。Samba 是 Unix/Linux 上的 SMB 實作與服務套件。",
+    "how": "使用者端協商 SMB 方言、建立工作階段，再對共享目錄進行開檔、讀寫、鎖定與權限檢查。Samba 是 Unix/Linux 上的 SMB 實作與服務套件。",
     "sequence": [
-      "用戶端找到伺服器與共享名稱（例如 team）。",
+      "使用者端找到伺服器與共享名稱（例如 team）。",
       "協商版本、驗證身分並連線到共享資源。",
       "將開檔、讀取、寫入等操作轉成 SMB 訊息往返。"
     ],
@@ -51,10 +51,10 @@ export const protocols = [
     "name": "NFS",
     "category": "網路檔案系統，Unix / Linux 生態常用",
     "layer": "應用層檔案服務",
-    "how": "用戶端把遠端匯出目錄掛載到本地目錄樹，對檔案與目錄的操作以 NFS 請求傳到伺服器。版本會影響狀態管理、鎖定、身分映射與傳輸選項。",
+    "how": "使用者端把遠端匯出目錄掛載到本地目錄樹，對檔案與目錄的操作以 NFS 請求傳到伺服器。版本會影響狀態管理、鎖定、身分映射與傳輸選項。",
     "sequence": [
-      "伺服器匯出路徑並設定用戶端存取政策。",
-      "用戶端掛載匯出目錄，取得可操作的檔案控制代碼。",
+      "伺服器匯出路徑並設定使用者端存取政策。",
+      "使用者端掛載匯出目錄，取得可操作的檔案控制代碼。",
       "讀寫請求到伺服器，回應包含資料或狀態。"
     ],
     "details": [
@@ -64,7 +64,7 @@ export const protocols = [
       },
       {
         "label": "部署提醒",
-        "value": "確認版本、網路傳輸、身分映射與防火牆設定；NFS 掛載成功不代表所有用戶端看到的權限語意都相同。"
+        "value": "確認版本、網路傳輸、身分映射與防火牆設定；NFS 掛載成功不代表所有使用者端看到的權限語意都相同。"
       }
     ]
   },
@@ -105,16 +105,16 @@ export const protocols = [
     "name": "WebDAV",
     "category": "HTTP 擴充，讓網頁伺服器支援遠端編寫與資源管理",
     "layer": "HTTP 應用層",
-    "how": "WebDAV 在 HTTP 基礎上增加資源屬性、集合（類似資料夾）、鎖定與編寫方法。用戶端可把伺服器資源以遠端檔案方式管理。",
+    "how": "WebDAV 在 HTTP 基礎上增加資源屬性、集合（類似資料夾）、鎖定與編寫方法。使用者端可把伺服器資源以遠端檔案方式管理。",
     "sequence": [
-      "用戶端透過 HTTP 方法查詢資源與屬性。",
+      "使用者端透過 HTTP 方法查詢資源與屬性。",
       "使用 PROPFIND、LOCK、PUT 等方法操作集合與內容。",
       "伺服器回覆 HTTP 狀態碼與資源資料。"
     ],
     "details": [
       {
         "label": "常見用途",
-        "value": "協作文件服務、相容用戶端的遠端檔案目錄。"
+        "value": "協作文件服務、相容使用者端的遠端檔案目錄。"
       },
       {
         "label": "部署提醒",
@@ -128,7 +128,7 @@ export const protocols = [
     "name": "iSCSI",
     "category": "區塊儲存協定，SCSI 命令透過 TCP/IP 傳送",
     "layer": "區塊 / SCSI over TCP",
-    "how": "用戶端 initiator 與儲存端 target 建立 iSCSI session，SCSI 命令與資料被封裝為 iSCSI PDU，在 TCP 連線上傳送。遠端 LUN 對主機看起來像區塊裝置，主機自己管理其上的檔案系統。",
+    "how": "使用者端 initiator 與儲存端 target 建立 iSCSI session，SCSI 命令與資料被封裝為 iSCSI PDU，在 TCP 連線上傳送。遠端 LUN 對主機看起來像區塊裝置，主機自己管理其上的檔案系統。",
     "sequence": [
       "initiator 連上 target 並登入 session。",
       "送出 SCSI 命令讀寫目標 LUN 的區塊。",

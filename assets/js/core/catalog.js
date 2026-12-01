@@ -45,3 +45,18 @@ export function validateProtocolCatalog(items) {
   return items;
 }
 
+export function validateGlossaryCatalog(items) {
+  assertUniqueIds(items, 'Glossary');
+  for (const item of items) {
+    for (const field of ['term', 'english', 'category', 'definition']) {
+      if (typeof item[field] !== 'string' || item[field].trim() === '') {
+        throw new TypeError(`Glossary ${item.id} requires a non-empty ${field}.`);
+      }
+    }
+    if (!Array.isArray(item.links) || item.links.length === 0 || item.links.some(({ label, href }) => !label || !href)) {
+      throw new TypeError(`Glossary ${item.id} requires labelled page links.`);
+    }
+  }
+  return items;
+}
+

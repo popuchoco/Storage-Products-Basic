@@ -65,7 +65,7 @@ export const media = [
       {
         "id": "hdd-layer-4",
         "name": "磁性碟片",
-        "detail": "旋轉表面保存資料磁區"
+        "detail": "旋轉表面儲存資料磁區"
       }
     ],
     "caption": "一個 I/O 要等待磁頭尋道與碟片旋轉抵達目標位置。",
@@ -173,7 +173,7 @@ export const media = [
       {
         "id": "usb-layer-4",
         "name": "NAND Flash",
-        "detail": "保存資料電荷狀態"
+        "detail": "儲存資料電荷狀態"
       }
     ],
     "caption": "小型外殼內仍有控制器與非揮發性儲存晶片。",
@@ -229,7 +229,7 @@ export const media = [
     "layers": [
       {
         "id": "storage-layer-1",
-        "name": "用戶端協定",
+        "name": "使用者端協定",
         "detail": "SMB / NFS / iSCSI / S3 API"
       },
       {
@@ -259,13 +259,13 @@ export const media = [
     "title": "網路儲存",
     "english": "Network Attached Storage",
     "summary": "NAS 專注於網路檔案服務，常見 SMB / NFS 共享資料夾。",
-    "copy": "NAS 通常是專用或精簡型儲存設備，內含處理器、作業系統、磁碟與網路服務。用戶端用檔案協定掛載共享目錄；NAS 再把檔案操作交給檔案系統與媒介。與「儲存伺服器」相比，NAS 著重用途與檔案共享形式。",
+    "copy": "NAS 通常是專用或精簡型儲存設備，內含處理器、作業系統、磁碟與網路服務。使用者端用檔案協定掛載共享目錄；NAS 再把檔案操作交給檔案系統與媒介。與「儲存伺服器」相比，NAS 著重用途與檔案共享形式。",
     "write": "網路檔案操作落到本機儲存",
     "access": "LAN 檔案共享",
     "layers": [
       {
         "id": "nas-layer-1",
-        "name": "用戶端與 LAN",
+        "name": "使用者端與 LAN",
         "detail": "筆電、工作站、網路"
       },
       {
@@ -295,8 +295,8 @@ export const media = [
     "title": "雲端服務",
     "english": "Cloud Storage",
     "summary": "資料寫入遠端資料中心，由服務商管理複寫、擴充與存取 API。",
-    "copy": "「雲端」不是一台漂浮的硬體，而是透過網路使用的遠端儲存服務。資料會進入服務商的伺服器與儲存系統，背後可能採用複寫、分散式區塊或物件儲存；使用者透過同步用戶端或 API 操作。",
-    "write": "API / 用戶端將資料傳至遠端服務",
+    "copy": "「雲端」不是一台漂浮的硬體，而是透過網路使用的遠端儲存服務。資料會進入服務商的伺服器與儲存系統，背後可能採用複寫、分散式區塊或物件儲存；使用者透過同步使用者端或 API 操作。",
+    "write": "API / 使用者端將資料傳至遠端服務",
     "access": "遠端服務 / 物件或檔案 API",
     "layers": [
       {

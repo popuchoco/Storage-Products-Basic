@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { media } from '../assets/js/data/media.js';
 import { protocols } from '../assets/js/data/protocols.js';
 import { deviceDrawings } from '../assets/js/data/device-drawings.js';
+import { glossary } from '../assets/js/data/glossary.js';
 import { validateMediaCatalog, validateProtocolCatalog } from '../assets/js/core/catalog.js';
+import { validateGlossaryCatalog } from '../assets/js/core/catalog.js';
 import { escapeHTML } from '../assets/js/core/dom.js';
 
 test('media catalogue follows one normalized schema with unique layer ids', () => {
@@ -30,9 +32,21 @@ test('protocol catalogue has consistent steps and labelled details', () => {
   }
 });
 
+test('glossary uses normalized entries and links to existing atlas sections', () => {
+  assert.ok(glossary.length >= 30);
+  assert.equal(validateGlossaryCatalog(glossary), glossary);
+  assert.equal(new Set(glossary.map(({ id }) => id)).size, glossary.length);
+  assert.deepEqual([...new Set(glossary.map(({ category }) => category))], ['儲存媒介與裝置', '網路協定與資料流', '資料傳輸與下載', '備份與可靠性']);
+  for (const item of glossary) {
+    assert.ok(item.links.length > 0);
+    assert.ok(item.links.every(({ href }) => /^index\.html#(media|protocols|flow|range|backup)$/.test(href)));
+  }
+});
+
 test('catalogue validators reject duplicate or incomplete records', () => {
   assert.throws(() => validateMediaCatalog([{ ...media[0] }, { ...media[0] }]), /unique/);
   assert.throws(() => validateProtocolCatalog([{ id: 'bad' }]), /requires a non-empty/);
+  assert.throws(() => validateGlossaryCatalog([{ id: 'bad', term: '測試' }]), /requires a non-empty/);
 });
 
 test('HTML interpolation escapes all markup-significant characters', () => {

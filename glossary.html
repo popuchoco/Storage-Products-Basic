@@ -1,0 +1,77 @@
+<!-- avoid-ai-design-ignore: K7 — shared focus-visible styles are in assets/css/base.css. -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152936">
+  <meta name="description" content="查詢儲存媒介、網路協定、Range 下載與備份原則的專業名詞，並從名詞直接跳到互動圖譜對應章節。">
+  <title>專業名詞表 — 資料的去處</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/glossary.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html#top" aria-label="資料的去處首頁"><span class="brand-mark"><span>DM</span></span><span>資料的去處</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟導覽選單">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="site-nav" aria-label="主要導覽">
+        <a href="index.html#media">媒介演進</a><a href="index.html#protocols">儲存協定</a><a href="index.html#flow">資料流</a><a href="index.html#range">接續與並行</a><a href="#terms" aria-current="page">專業名詞表</a><a class="nav-action" href="index.html#top">返回互動圖譜</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="glossary-hero" id="top" aria-labelledby="glossary-title">
+      <div class="glossary-hero-inner">
+        <div class="glossary-intro">
+          <p class="eyebrow">參考索引 / STORAGE FIELD GUIDE</p>
+          <h1 id="glossary-title">專業名詞表</h1>
+          <p class="glossary-lede">從 NAND 的頁面與區塊，到 HTTP Range 與備份副本。用簡明定義建立共同語言，再直接回到圖譜檢視它在資料路徑中的位置。</p>
+          <div class="glossary-meta"><span><strong id="glossary-total">—</strong> 個名詞</span><span><strong>4</strong> 個主題索引</span><span>可搜尋、可跳轉</span></div>
+        </div>
+        <aside class="page-index" id="page-index" aria-labelledby="page-index-title">
+          <div class="index-heading"><span>ATLAS INDEX</span><span aria-hidden="true">↘</span></div>
+          <h2 id="page-index-title">頁面索引</h2>
+          <p>依照資料走過的路徑，回到互動圖譜對照細節。</p>
+          <ol>
+            <li><a href="index.html#media">媒介演進與裝置剖面</a></li>
+            <li><a href="index.html#protocols">檔案與區塊協定</a></li>
+            <li><a href="index.html#flow">資料流與網路瓶頸</a></li>
+            <li><a href="index.html#range">Range、Token 與下載</a></li>
+            <li><a href="index.html#backup">3–2–1 備份與還原</a></li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="glossary-section" id="terms" aria-labelledby="terms-title">
+      <div class="glossary-section-inner">
+        <div class="glossary-section-heading">
+          <div><p class="section-index">按概念查找</p><h2 id="terms-title">先認識名詞，<br>再追資料路徑。</h2></div>
+          <p>可用中文、英文、縮寫或定義搜尋。選擇主題可縮小範圍；每個名詞也附有可直接前往的互動圖譜頁面。</p>
+        </div>
+        <div class="glossary-controls">
+          <label class="glossary-search-label" for="glossary-search">搜尋名詞</label>
+          <div class="glossary-search-wrap"><span class="search-mark" aria-hidden="true">⌕</span><input id="glossary-search" type="search" placeholder="例如：NFS、接續下載、磁頭…" autocomplete="off"><kbd>/</kbd></div>
+          <div class="category-tools"><span class="control-title">主題篩選</span><div class="category-filters" id="category-filters" role="group" aria-label="依主題篩選名詞"></div></div>
+          <p class="glossary-count" id="glossary-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="glossary-results" id="glossary-list"></div>
+        <noscript><p class="micro-note">請啟用 JavaScript，才能搜尋並檢視名詞索引。</p></noscript>
+      </div>
+    </section>
+    <section class="glossary-foot" aria-label="延伸路徑">
+      <div><span class="section-index">CONTINUE EXPLORING</span><h2>名詞不只是一句定義。</h2><p>把概念放回裝置、協定和備份流程，才能看出它們彼此如何接力。</p></div>
+      <a class="button button-primary" href="index.html#media">返回互動圖譜 <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>資料的去處 — 專業名詞表</span><span>繁體中文 / 臺灣慣用語</span><a href="#page-index">回到頁面索引</a><a href="#top">回到頂端</a></div></footer>
+  <script type="module" src="assets/js/features/glossary.js"></script>
+</body>
+</html>

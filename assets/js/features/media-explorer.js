@@ -35,7 +35,7 @@ export function initMediaExplorer() {
     cards.innerHTML = media.map((item) => `
       <button class="media-card" type="button" data-media="${escapeHTML(item.id)}"
         aria-pressed="${item.id === selectedMediaId}"
-        aria-label="查看${escapeHTML(item.title)} ${escapeHTML(item.english)}的構造">
+        aria-label="檢視${escapeHTML(item.title)} ${escapeHTML(item.english)}的構造">
         <div class="media-top">
           <span class="media-era">${escapeHTML(item.era)}</span>
           <span class="media-symbol" aria-hidden="true">${escapeHTML(item.mark)}</span>
